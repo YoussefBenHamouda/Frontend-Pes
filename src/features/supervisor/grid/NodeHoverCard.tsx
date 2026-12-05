@@ -17,16 +17,16 @@ export function NodeHoverCard({ node, leftPct, topPct }: NodeHoverCardProps) {
   return (
     <div
       role="tooltip"
-      className="pointer-events-none absolute z-10 w-64 -translate-x-1/2 -translate-y-full animate-fade-in rounded-xl border border-line bg-surface p-3 text-sm shadow-raised"
+      className="pointer-events-none absolute z-10 w-64 -translate-x-1/2 -translate-y-full animate-fade-in rounded-xl border border-line/80 bg-surface/90 p-3 text-sm shadow-raised backdrop-blur-xl"
       style={{ left: `${clampedLeft.toString()}%`, top: `calc(${topPct.toString()}% - 10px)` }}
     >
       <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="truncate font-semibold text-ink">{node.level === 'country' ? t('grid.countryName') : node.name}</p>
+        <p className="truncate text-[13px] font-semibold tracking-tight text-ink">{node.level === 'country' ? t('grid.countryName') : node.name}</p>
         <NodeStateBadge state={node.state} />
       </div>
       {node.level === 'house' ? (
         <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-ink-muted">
-          <dt>{t('grid.activePower')}</dt>
+          <dt className="text-[11px] uppercase tracking-wider">{t('grid.activePower')}</dt>
           <dd className="text-right font-medium tabular-nums text-ink">
             {node.telemetry.activePowerKw === null ? t('common.noData') : t('unit.kwValue', { value: fmt.number(node.telemetry.activePowerKw, 2) })}
           </dd>
