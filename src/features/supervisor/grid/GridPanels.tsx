@@ -38,24 +38,27 @@ export function GridBreadcrumbs({ path, onSelect }: { readonly path: readonly Br
   );
 }
 
-export function GridLegend({ counts }: { readonly counts: NodeStateCounts }) {
+export function GridLegend({ counts, compact = false }: { readonly counts: NodeStateCounts; readonly compact?: boolean }) {
   const { t } = useT();
   return (
     <div>
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('grid.legend')}</h3>
-      <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">{t('grid.legend')}</h3>
+        {compact && <span className="text-[10px] font-medium uppercase tracking-wider text-ink-subtle">{t('grid.stateCount')}</span>}
+      </div>
+      <ul className={cn('grid gap-1.5', compact ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-1')}>
         {NODE_STATES.map((state) => {
           const spec = NODE_STATE_SPEC[state];
           const Icon = spec.icon;
           return (
-            <li key={state} className="flex items-center justify-between gap-2 rounded-lg px-1 py-1">
+            <li key={state} className="flex min-w-0 items-center justify-between gap-2 rounded-lg px-1 py-1.5">
               <span className="flex min-w-0 items-center gap-2.5">
                 <span data-tone={state} className="tone-solid tone-border inline-flex size-6 shrink-0 items-center justify-center rounded-full border-2">
                   <Icon aria-hidden="true" className="size-3.5" />
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-sm text-ink">{t(`nodeState.${state}`)}</span>
-                  <span className="block truncate text-xs text-ink-subtle">{t(`nodeState.${state}.hint`)}</span>
+                  {!compact && <span className="block truncate text-xs text-ink-subtle">{t(`nodeState.${state}.hint`)}</span>}
                 </span>
               </span>
               <span className="text-sm font-semibold tabular-nums text-ink">{counts[state]}</span>
@@ -88,7 +91,7 @@ export function GridStatsBar({ aggregate, name }: { readonly aggregate: AreaAggr
     { icon: ClipboardList, label: t('grid.stats.openIncidents'), value: aggregate === undefined ? '—' : fmt.number(aggregate.openIncidents, 0) },
   ];
   return (
-    <section aria-label={t('grid.stats.aria', { name })} className="card px-4 py-3">
+    <section aria-label={t('grid.stats.aria', { name })} className="rounded-xl border border-line/70 bg-surface/80 px-4 py-3 shadow-card backdrop-blur-lg">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
           {items.map((item) => {
@@ -99,7 +102,7 @@ export function GridStatsBar({ aggregate, name }: { readonly aggregate: AreaAggr
                   <Icon aria-hidden="true" className="size-3.5" />
                   {item.label}
                 </dt>
-                <dd className="mt-0.5 break-words text-base font-semibold tabular-nums text-ink">{item.value}</dd>
+                <dd className="mt-0.5 break-words text-base font-semibold tabular-nums tracking-tight text-ink">{item.value}</dd>
               </div>
             );
           })}
