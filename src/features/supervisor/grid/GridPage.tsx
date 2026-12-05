@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { List, Network } from 'lucide-react';
+import { Activity } from 'lucide-react';
 import type { AreaNode, BreadcrumbItem, GridNode, GridSnapshot, NodeId, NodeSearchResult } from '@/types';
 import type { PageProps } from '@/App';
 import { useDataQuery } from '@/hooks/useDataQuery';
 import { MOBILE_QUERY, useMediaQuery } from '@/hooks/useMediaQuery';
 import { useT } from '@/i18n/useT';
-import { Card, PageHeader } from '@/components/ui/Card';
+import { PageHeader } from '@/components/ui/Card';
 import { QueryBoundary } from '@/components/ui/Feedback';
 import { Segmented } from '@/components/ui/Form';
 import { GraphCanvas } from './GraphCanvas';
@@ -77,64 +77,31 @@ export function GridPage({ navigate, focusParam }: PageProps & { readonly focusP
   };
 
   return (
-    <div>
-      <PageHeader
-        title={t('grid.title')}
-        description={t('grid.description')}
-        actions={<GridSearch onSelect={onSearch} />}
-      />
+    <div className="space-y-4">
+      <PageHeader title={t('grid.title')} description={t('grid.description')} actions={<GridSearch onSelect={onSearch} />} />
       <QueryBoundary query={snapshotQuery} loadingLines={10}>
-        {(snap) =>
-          focus === undefined ? null : (
-            <div className="space-y-4">
-              <GridStatsBar aggregate={aggregate.data} name={focus.level === 'country' ? t('grid.countryName') : focus.name} />
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_17rem]">
-                <Card
-                  bodyClassName="p-2 sm:p-3"
-                  title={<GridBreadcrumbs path={pathTo(snap, focus.id)} onSelect={setFocusId} />}
-                  actions={
-                    <Segmented
-                      ariaLabel={t('grid.viewMode')}
-                      value={view}
-                      onChange={setView}
-                      options={[
-                        { value: 'graph', label: t('grid.viewGraph') },
-                        { value: 'list', label: t('grid.viewList') },
-                      ]}
-                    />
-                  }
-                >
-                  {view === 'graph' ? (
-                    <GraphCanvas
-                      snapshot={snap}
-                      focus={focus}
-                      mode={isMobile ? 'stacked' : 'radial'}
-                      onDrill={setFocusId}
-                      onOpenHouse={setHouseId}
-                      onGoUp={goUp}
-                      selectedHouseId={houseId}
-                    />
-                  ) : (
-                    <GridListView focus={focus} snapshot={snap} onDrill={setFocusId} onOpenHouse={setHouseId} />
-                  )}
-                  <p className="flex items-center gap-1.5 px-2 pb-1 pt-2 text-xs text-ink-subtle">
-                    {view === 'graph' ? <Network aria-hidden="true" className="size-3.5" /> : <List aria-hidden="true" className="size-3.5" />}
-                    {isMobile ? t('grid.helpMobile') : t('grid.helpDesktop')}
-                  </p>
-                </Card>
-                <Card>
-                  <GridLegend counts={focus.stateCounts} />
-                </Card>
+        {(snap) => focus === undefined ? null : (
+          <div className="space-y-3">
+            <GridStatsBar aggregate={aggregate.data} name={focus.level === 'country' ? t('grid.countryName') : focus.name} />
+            <section className="relative isolate overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,var(--surface-raised),transparent_68%)] opacity-70" />
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-line/70 bg-surface/75 px-3 py-2.5 backdrop-blur-xl sm:px-4">
+                <GridBreadcrumbs path={pathTo(snap, focus.id)} onSelect={setFocusId} />
+                <div className="flex items-center gap-2">
+                  <span className="hidden items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted sm:inline-flex"><Activity className="size-3.5 text-tone-normal" aria-hidden="true" /> {t('grid.liveNetwork')}</span>
+                  <Segmented ariaLabel={t('grid.viewMode')} value={view} onChange={setView} options={[{ value: 'graph', label: t('grid.viewGraph') }, { value: 'list', label: t('grid.viewList') }]} />
+                </div>
               </div>
-              <HouseDrawer
-                snapshot={snap}
-                houseId={houseId}
-                onClose={() => setHouseId(null)}
-                onOpenIncident={(incidentId) => navigate('incidents', incidentId)}
-              />
-            </div>
-          )
-        }
+              <div className="relative">
+                {view === 'graph' ? <GraphCanvas snapshot={snap} focus={focus} mode={isMobile ? 'stacked' : 'radial'} onDrill={setFocusId} onOpenHouse={setHouseId} onGoUp={goUp} selectedHouseId={houseId} /> : <GridListView focus={focus} snapshot={snap} onDrill={setFocusId} onOpenHouse={setHouseId} />}
+                <div className="pointer-events-none absolute bottom-3 left-3 z-10 hidden max-w-[min(22rem,65%)] rounded-xl border border-line/70 bg-surface/85 px-3 py-2 text-[11px] text-ink-muted shadow-card backdrop-blur-lg sm:block"><span className="font-semibold uppercase tracking-wider text-ink">{t('grid.canvasCaption')}</span><span className="ml-2">{isMobile ? t('grid.helpMobile') : t('grid.helpDesktop')}</span></div>
+                {focus.level === 'country' && <div className="absolute bottom-3 right-3 z-10 hidden rounded-xl border border-line/70 bg-surface/85 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-ink-muted shadow-card backdrop-blur-lg md:block">{t('grid.governoratesCount', { count: focus.childIds.length })}</div>}
+              </div>
+              <div className="border-t border-line/70 bg-surface/80 px-3 py-3 backdrop-blur-lg sm:px-4"><GridLegend counts={focus.stateCounts} compact /></div>
+            </section>
+            <HouseDrawer snapshot={snap} houseId={houseId} onClose={() => setHouseId(null)} onOpenIncident={(incidentId) => navigate('incidents', incidentId)} />
+          </div>
+        )}
       </QueryBoundary>
     </div>
   );
