@@ -48,6 +48,11 @@ export function GraphCanvas({ snapshot, focus, mode, onDrill, onOpenHouse, onGoU
   const [hovered, setHovered] = useState<NodeId | null>(null);
   const dragRef = useRef<{ pointerId: number; lastX: number; lastY: number } | null>(null);
 
+  useEffect(() => {
+    setView(IDENTITY);
+    setHovered(null);
+  }, [focus.id, mode]);
+
   const children = useMemo(
     () => focus.childIds.map((id) => snapshot.nodes[id]).filter((node): node is GridNode => node !== undefined),
     [focus, snapshot],
@@ -155,11 +160,11 @@ export function GraphCanvas({ snapshot, focus, mode, onDrill, onOpenHouse, onGoU
     <rect width={layout.width} height={layout.height} fill="url(#grid-micro-lines)" />
     <rect x="24" y="112" width="1272" height="470" rx="22" className="fill-primary-soft" opacity="0.24" />
     <rect x="24" y="592" width="1272" height="285" rx="22" className="fill-surface-muted" opacity="0.64" />
-    <rect x="24" y="887" width="1272" height="210" rx="22" className="fill-primary-soft" opacity="0.16" />
+    <rect x="24" y="887" width="1272" height="350" rx="22" className="fill-primary-soft" opacity="0.16" />
     <text x="48" y="143" className="fill-ink-muted text-[13px] font-semibold tracking-[3px]">{t('grid.zone.north')}</text>
     <text x="48" y="623" className="fill-ink-muted text-[13px] font-semibold tracking-[3px]">{t('grid.zone.center')}</text>
     <text x="48" y="918" className="fill-ink-muted text-[13px] font-semibold tracking-[3px]">{t('grid.zone.south')}</text>
-    <path d="M 660 112 V 1097" className="stroke-line" strokeDasharray="3 9" opacity="0.5" />
+    <path d="M 660 112 V 1237" className="stroke-line" strokeDasharray="3 9" opacity="0.5" />
   </g>
 )}
 <g transform={`translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${view.k.toFixed(3)})`} style={{ transition: dragRef.current === null ? "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)" : "none" }}>
