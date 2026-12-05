@@ -349,7 +349,7 @@ function AreaGlyph({ node, position, label, countLabel, onActivate, onKey, onHov
       {...hoverHandlers(onHover, hoverEnabled)}
     >
       <circle className="svg-focus-target" cx={x} cy={y} r={r + 16} fill="transparent" stroke="transparent" strokeWidth={3} />
-      {node.state === 'ai_anomaly' && <circle className="tone-pulse" cx={x} cy={y} r={r} />}
+      {(node.state === 'confirmed_fault' || node.state === 'prosumer_exporting') && <circle data-tone={node.state} className="tone-pulse" cx={x} cy={y} r={r} />}
       {segments.map((segment) => (
         <circle
           key={segment.state}

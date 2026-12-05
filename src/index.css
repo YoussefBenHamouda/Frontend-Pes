@@ -665,7 +665,7 @@
   color: var(--tone-on);
 }
 
-/* Expanding ring for "AI anomaly — awaiting human decision" (motion-safe). */
+/* Expanding rings reserved for confirmed urgent faults and exporting prosumers. */
 @utility tone-pulse {
   fill: none;
   stroke: var(--tone-fill);

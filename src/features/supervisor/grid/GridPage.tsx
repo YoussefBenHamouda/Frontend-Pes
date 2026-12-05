@@ -78,7 +78,7 @@ export function GridPage({ navigate, focusParam }: PageProps & { readonly focusP
 
   return (
     <div className="space-y-4">
-      <PageHeader title={t('grid.title')} description={t('grid.description')} actions={<GridSearch onSelect={onSearch} />} />
+      <PageHeader title={t('grid.title')} description={t('grid.description')} />
       <QueryBoundary query={snapshotQuery} loadingLines={10}>
         {(snap) => focus === undefined ? null : (
           <div className="space-y-3">
@@ -87,6 +87,7 @@ export function GridPage({ navigate, focusParam }: PageProps & { readonly focusP
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,var(--surface-raised),transparent_68%)] opacity-70" />
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-line/70 bg-surface/75 px-3 py-2.5 backdrop-blur-xl sm:px-4">
                 <GridBreadcrumbs path={pathTo(snap, focus.id)} onSelect={setFocusId} />
+                <GridSearch onSelect={onSearch} />
                 <div className="flex items-center gap-2">
                   <span className="hidden items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted sm:inline-flex"><Activity className="size-3.5 text-tone-normal" aria-hidden="true" /> {t('grid.liveNetwork')}</span>
                   <Segmented ariaLabel={t('grid.viewMode')} value={view} onChange={setView} options={[{ value: 'graph', label: t('grid.viewGraph') }, { value: 'list', label: t('grid.viewList') }]} />
