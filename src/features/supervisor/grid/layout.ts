@@ -2,12 +2,12 @@ import type { GridNode, NodeId } from '@/types';
 export type LayoutMode = 'radial' | 'stacked';
 export interface PositionedNode { readonly id: NodeId; readonly x: number; readonly y: number; readonly r: number; readonly labelY: number }
 export interface GraphLayout { readonly mode: LayoutMode; readonly width: number; readonly height: number; readonly center: PositionedNode; readonly children: readonly PositionedNode[]; readonly national: boolean }
-const NATIONAL = { width: 1320, height: 1120, left: 150, top: 150, columnGap: 320, rowGap: 145, radius: 43 } as const;
+const NATIONAL = { width: 1320, height: 1180, left: 150, top: 150, columnGap: 320, rowGap: 150, radius: 43 } as const;
 const RADIAL = { centerR: 62, areaR: 54, houseR: 38 } as const;
 const STACKED = { width: 360, cx: 180, centerY: 58, centerR: 40, firstRowY: 214, rowGap: 152, columns: [92, 268], areaR: 36, houseR: 32 } as const;
 export function computeLayout(focus: GridNode, children: readonly GridNode[], mode: LayoutMode): GraphLayout {
   if (focus.level === 'country' && mode === 'radial') {
-    const positioned = children.map((child, index): PositionedNode => { const x = NATIONAL.left + (index % 4) * NATIONAL.columnGap; const y = NATIONAL.top + Math.floor(index / 4) * NATIONAL.rowGap; return { id: child.id, x, y, r: NATIONAL.radius, labelY: y + NATIONAL.radius + 25 }; });
+    const positioned = children.map((child, index): PositionedNode => { const zoneIndex = index < 11 ? index : index < 18 ? index - 11 : index - 18; const row = index < 11 ? Math.floor(zoneIndex / 4) : index < 18 ? 3 + Math.floor(zoneIndex / 4) : 5 + Math.floor(zoneIndex / 4); const column = zoneIndex % 4; const x = NATIONAL.left + column * NATIONAL.columnGap; const y = NATIONAL.top + row * NATIONAL.rowGap; return { id: child.id, x, y, r: NATIONAL.radius, labelY: y + NATIONAL.radius + 25 }; });
     return { mode, width: NATIONAL.width, height: NATIONAL.height, national: true, center: { id: focus.id, x: NATIONAL.width / 2, y: 48, r: 28, labelY: 0 }, children: positioned };
   }
   if (mode === 'radial') {
