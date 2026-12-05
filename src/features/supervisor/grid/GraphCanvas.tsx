@@ -26,7 +26,7 @@ interface ViewTransform {
 }
 
 const IDENTITY: ViewTransform = { k: 1, x: 0, y: 0 };
-const MIN_ZOOM = 0.6;
+const MIN_ZOOM = 0.55;
 const MAX_ZOOM = 3;
 
 function clampZoom(value: number): number {
@@ -47,6 +47,11 @@ export function GraphCanvas({ snapshot, focus, mode, onDrill, onOpenHouse, onGoU
   const [view, setView] = useState<ViewTransform>(IDENTITY);
   const [hovered, setHovered] = useState<NodeId | null>(null);
   const dragRef = useRef<{ pointerId: number; lastX: number; lastY: number } | null>(null);
+
+  useEffect(() => {
+    setView(IDENTITY);
+    setHovered(null);
+  }, [focus.id, mode]);
 
   const children = useMemo(
     () => focus.childIds.map((id) => snapshot.nodes[id]).filter((node): node is GridNode => node !== undefined),
@@ -127,7 +132,7 @@ export function GraphCanvas({ snapshot, focus, mode, onDrill, onOpenHouse, onGoU
       <svg
         ref={svgRef}
         viewBox={`0 0 ${layout.width.toString()} ${layout.height.toString()}`}
-        className="block h-auto w-full select-none"
+        className="block h-auto w-full select-none touch-pan-y"
         role="group"
         aria-label={t('grid.canvasAria', { name: centerName })}
         onKeyDown={(event) => {
@@ -149,7 +154,20 @@ export function GraphCanvas({ snapshot, focus, mode, onDrill, onOpenHouse, onGoU
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
         />
-        <g transform={`translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${view.k.toFixed(3)})`}>
+        {layout.national && (
+  <g aria-hidden="true">
+    <defs><pattern id="grid-micro-lines" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" className="stroke-line" strokeWidth="0.7" opacity="0.55" /></pattern></defs>
+    <rect width={layout.width} height={layout.height} fill="url(#grid-micro-lines)" />
+    <rect x="24" y="112" width="1272" height="470" rx="22" className="fill-primary-soft" opacity="0.24" />
+    <rect x="24" y="592" width="1272" height="285" rx="22" className="fill-surface-muted" opacity="0.64" />
+    <rect x="24" y="887" width="1272" height="350" rx="22" className="fill-primary-soft" opacity="0.16" />
+    <text x="48" y="143" className="fill-ink-muted text-[13px] font-semibold tracking-[3px]">{t('grid.zone.north')}</text>
+    <text x="48" y="623" className="fill-ink-muted text-[13px] font-semibold tracking-[3px]">{t('grid.zone.center')}</text>
+    <text x="48" y="918" className="fill-ink-muted text-[13px] font-semibold tracking-[3px]">{t('grid.zone.south')}</text>
+    <path d="M 660 112 V 1237" className="stroke-line" strokeDasharray="3 9" opacity="0.5" />
+  </g>
+)}
+<g transform={`translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${view.k.toFixed(3)})`} style={{ transition: dragRef.current === null ? "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)" : "none" }}>
           <g key={`${focus.id}:${mode}`} className="animate-graph-in" style={{ transformOrigin: `${layout.center.x.toString()}px ${layout.center.y.toString()}px` }}>
             {layout.children.map((position) => {
               const node = snapshot.nodes[position.id];
@@ -167,7 +185,7 @@ export function GraphCanvas({ snapshot, focus, mode, onDrill, onOpenHouse, onGoU
               );
             })}
 
-            <g
+            {!layout.national && <g
               role="button"
               tabIndex={canGoUp ? 0 : -1}
               aria-label={canGoUp ? t('grid.goUpAria', { name: centerName }) : centerName}
@@ -187,7 +205,7 @@ export function GraphCanvas({ snapshot, focus, mode, onDrill, onOpenHouse, onGoU
               <text x={layout.center.x} y={layout.center.labelY + 20} textAnchor="middle" className="svg-text-halo fill-ink-muted text-[13px]">
                 {canGoUp ? t('grid.homesCountUp', { count: focus.houseCount }) : t('grid.homesCount', { count: focus.houseCount })}
               </text>
-            </g>
+            </g>}
 
             {layout.children.map((position) => {
               const node = snapshot.nodes[position.id];
@@ -292,7 +310,7 @@ function HouseGlyph({
       {...hoverHandlers(onHover, hoverEnabled)}
     >
       <circle className="svg-focus-target" cx={x} cy={y} r={r + 9} fill="transparent" stroke={selected ? 'var(--focus)' : 'transparent'} strokeWidth={3} />
-      {node.state === 'ai_anomaly' && <circle className="tone-pulse" cx={x} cy={y} r={r} />}
+      {(node.state === 'confirmed_fault' || node.state === 'prosumer_exporting') && <circle data-tone={node.state} className="tone-pulse" cx={x} cy={y} r={r} />}
       <circle className="tone-svg transition-transform" cx={x} cy={y} r={r} strokeWidth={2.5} />
       <g transform={`translate(${(x - iconSize / 2).toString()} ${(y - iconSize / 2).toString()})`} className="tone-svg-icon">
         <Icon size={iconSize} strokeWidth={2.25} aria-hidden="true" />
