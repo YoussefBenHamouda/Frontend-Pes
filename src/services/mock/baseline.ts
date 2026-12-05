@@ -1,5 +1,5 @@
 /**
- * Deterministic baseline for "Reset Demo Data".
+ * Deterministic national baseline for "Reset Demo Data".
  * Content is fixed; timestamps are anchored relative to the moment of reset so
  * the demo always looks current.
  */
@@ -198,8 +198,8 @@ export function createBaselineData(nowMs: number): DemoDataState {
       id: 'INC-2042',
       source: 'ai_detection',
       status: 'awaiting_decision',
-      nodeId: 'house_38',
-      affectedHouseIds: ['house_38'],
+      nodeId: 'house_150',
+      affectedHouseIds: ['house_150'],
       anomalyType: 'voltage_sag',
       priority: 'medium',
       detectedAtMs: ago(72),
@@ -211,8 +211,8 @@ export function createBaselineData(nowMs: number): DemoDataState {
       id: 'INC-2038',
       source: 'ai_detection',
       status: 'approved',
-      nodeId: 'house_52',
-      affectedHouseIds: ['house_52'],
+      nodeId: 'house_190',
+      affectedHouseIds: ['house_190'],
       anomalyType: 'overload',
       priority: 'critical',
       detectedAtMs: ago(185),
@@ -232,8 +232,8 @@ export function createBaselineData(nowMs: number): DemoDataState {
       id: 'INC-2035',
       source: 'ai_detection',
       status: 'dispatched',
-      nodeId: 'house_27',
-      affectedHouseIds: ['house_27'],
+      nodeId: 'house_240',
+      affectedHouseIds: ['house_240'],
       anomalyType: 'meter_tamper_suspected',
       priority: 'high',
       detectedAtMs: ago(362),
@@ -253,8 +253,8 @@ export function createBaselineData(nowMs: number): DemoDataState {
       id: 'INC-2033',
       source: 'ai_detection',
       status: 'approved',
-      nodeId: 'house_60',
-      affectedHouseIds: ['house_60'],
+      nodeId: 'house_260',
+      affectedHouseIds: ['house_260'],
       anomalyType: 'outage',
       priority: 'critical',
       detectedAtMs: ago(121),
@@ -274,8 +274,8 @@ export function createBaselineData(nowMs: number): DemoDataState {
       id: 'INC-2039',
       source: 'ai_detection',
       status: 'rejected',
-      nodeId: 'house_20',
-      affectedHouseIds: ['house_20'],
+      nodeId: 'house_290',
+      affectedHouseIds: ['house_290'],
       anomalyType: 'communication_loss',
       priority: 'low',
       detectedAtMs: ago(540),
