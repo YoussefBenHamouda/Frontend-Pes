@@ -98,7 +98,7 @@ export function GridStatsBar({ aggregate, name }: { readonly aggregate: AreaAggr
             const Icon = item.icon;
             return (
               <div key={item.label} className="min-w-0">
-                <dt className="flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+                <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-ink-muted">
                   <Icon aria-hidden="true" className="size-3.5" />
                   {item.label}
                 </dt>
