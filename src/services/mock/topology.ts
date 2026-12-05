@@ -43,7 +43,8 @@ export const NEIGHBORHOODS: readonly NeighborhoodDef[] = seeds.flatMap(s=>s.dele
 export const HOUSES_PER_NEIGHBORHOOD = 4;
 const PV_SIZES_KWP: readonly number[] = [3,4,5,6,8];
 const pad2=(n:number):string=>n.toString().padStart(2,'0');
-export const HOUSES: readonly HouseDef[] = NEIGHBORHOODS.flatMap((delegation,dIndex)=>
+const HOUSE_GENERATION_ORDER = [...NEIGHBORHOODS].sort((a,b) => Number(b.regionId === 'rg_ariana') - Number(a.regionId === 'rg_ariana'));
+export const HOUSES: readonly HouseDef[] = HOUSE_GENERATION_ORDER.flatMap((delegation,dIndex)=>
   Array.from({length:HOUSES_PER_NEIGHBORHOOD},(_,offset):HouseDef=>{
     const index=dIndex*HOUSES_PER_NEIGHBORHOOD+offset;
     const number=index+1;
