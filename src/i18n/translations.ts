@@ -111,8 +111,11 @@ const en = {
   'nodeState.prosumer_exporting.hint': 'Prosumer sending surplus to the grid',
 
   'nodeLevel.country': 'Country',
-  'nodeLevel.region': 'Region',
-  'nodeLevel.neighborhood': 'Neighbourhood',
+  'nodeLevel.region': 'Governorate',
+  'nodeLevel.region.north': 'North',
+  'nodeLevel.region.center': 'Center',
+  'nodeLevel.region.south': 'South',
+  'nodeLevel.neighborhood': 'Delegation',
   'nodeLevel.house': 'Home',
 
   /* Provenance */
@@ -740,8 +743,11 @@ const fr: Record<TranslationKey, string> = {
   'nodeState.prosumer_exporting.hint': 'Producteur injectant son surplus sur le réseau',
 
   'nodeLevel.country': 'Pays',
-  'nodeLevel.region': 'Région',
-  'nodeLevel.neighborhood': 'Quartier',
+  'nodeLevel.region': 'Gouvernorat',
+  'nodeLevel.region.north': 'Nord',
+  'nodeLevel.region.center': 'Centre',
+  'nodeLevel.region.south': 'Sud',
+  'nodeLevel.neighborhood': 'Délégation',
   'nodeLevel.house': 'Foyer',
 
   'provenance.measured': 'Mesuré',
