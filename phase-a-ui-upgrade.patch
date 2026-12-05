@@ -1,0 +1,1141 @@
+diff --git a/src/components/shell/AppShell.tsx b/src/components/shell/AppShell.tsx
+index 6faeffe..98c5d03 100644
+--- a/src/components/shell/AppShell.tsx
++++ b/src/components/shell/AppShell.tsx
+@@ -31,15 +31,15 @@ function Toasts() {
+           key={toast.id}
+           data-tone={toast.tone}
+           role="status"
+-          className="tone-border pointer-events-auto flex w-full max-w-sm animate-rise-in items-start gap-2 rounded-xl border bg-surface px-3.5 py-3 text-sm text-ink shadow-raised"
++          className="tone-border-soft pointer-events-auto flex w-full max-w-sm animate-rise-in items-start gap-2.5 rounded-lg border bg-surface px-3.5 py-2.5 text-[0.8125rem] leading-snug text-ink shadow-raised"
+         >
+-          <span className="tone-dot mt-1.5" aria-hidden="true" />
++          <span className="tone-pip mt-1.5" aria-hidden="true" />
+           <p className="min-w-0 flex-1">{toast.message}</p>
+           <button
+             type="button"
+             onClick={() => dismiss(toast.id)}
+             aria-label={t('common.dismiss')}
+-            className="-m-1 inline-flex size-8 items-center justify-center rounded-md text-ink-subtle hover:text-ink focus-ring"
++            className="-m-1 inline-flex size-8 items-center justify-center rounded-md text-ink-subtle transition hover:bg-surface-muted hover:text-ink focus-ring"
+           >
+             <X aria-hidden="true" className="size-4" />
+           </button>
+@@ -72,19 +72,19 @@ export function AppShell({ user, section, onNavigate, children }: AppShellProps)
+         {t('shell.skipToContent')}
+       </a>
+       <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
+-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
++        <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:px-6">
+           <div className="flex min-w-0 items-center gap-2.5">
+-            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-brand-mint">
+-              <Zap aria-hidden="true" className="size-[1.15rem]" strokeWidth={2.5} />
++            <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-brand-mint">
++              <Zap aria-hidden="true" className="size-4" strokeWidth={2.5} />
+             </span>
+-            <div className="hidden leading-tight xs:block">
+-              <p className="text-[0.95rem] font-semibold text-ink">{t('app.name')}</p>
+-              <p className="text-xs text-ink-muted">{t(`role.${user.role}`)}</p>
++            <div className="hidden leading-none xs:block">
++              <p className="text-sm font-semibold tracking-heading text-ink">{t('app.name')}</p>
++              <p className="eyebrow mt-1">{t(`role.${user.role}`)}</p>
+             </div>
+           </div>
+ 
+           <nav aria-label={t('shell.mainNavigation')} className="ml-4 hidden min-w-0 flex-1 md:block">
+-            <ul className="flex items-center gap-1 overflow-x-auto scrollbar-none">
++            <ul className="flex items-center gap-0.5 overflow-x-auto scrollbar-none">
+               {nav.map((item) => {
+                 const active = item.section === section;
+                 const Icon = item.icon;
+@@ -96,11 +96,11 @@ export function AppShell({ user, section, onNavigate, children }: AppShellProps)
+                       aria-current={active ? 'page' : undefined}
+                       title={t(item.labelKey)}
+                       className={cn(
+-                        'flex min-h-10 min-w-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2.5 text-sm font-medium transition-colors focus-ring xl:px-3',
++                        'flex min-h-8 min-w-9 items-center justify-center gap-2 whitespace-nowrap rounded-md px-2.5 text-[0.8125rem] font-medium transition focus-ring xl:px-3',
+                         active ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-surface-muted hover:text-ink',
+                       )}
+                     >
+-                      <Icon aria-hidden="true" className="size-4 shrink-0" />
++                      <Icon aria-hidden="true" className="size-[0.9375rem] shrink-0" />
+                       <span className="sr-only xl:not-sr-only">{t(item.labelKey)}</span>
+                     </button>
+                   </li>
+@@ -109,13 +109,13 @@ export function AppShell({ user, section, onNavigate, children }: AppShellProps)
+             </ul>
+           </nav>
+ 
+-          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
++          <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
+             <span
+               data-tone="simulated"
+               className="tone-badge hidden 2xl:inline-flex"
+               title={t('shell.demoBadgeHint')}
+             >
+-              <FlaskConical aria-hidden="true" className="size-3.5" />
++              <FlaskConical aria-hidden="true" className="size-3" strokeWidth={2.5} />
+               {t('shell.demoBadge')}
+             </span>
+             <LanguageToggle />
+@@ -127,21 +127,23 @@ export function AppShell({ user, section, onNavigate, children }: AppShellProps)
+       </header>
+ 
+       {storageWarning && (
+-        <div data-tone="ai_anomaly" className="tone-soft border-b border-line">
+-          <p className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 text-sm sm:px-6">
+-            <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
++        <div data-tone="ai_anomaly" className="tone-tint border-b border-line">
++          <p className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 text-[0.8125rem] text-ink sm:px-6">
++            <CircleAlert aria-hidden="true" className="tone-text size-4 shrink-0" />
+             {t('shell.storageWarning')}
+           </p>
+         </div>
+       )}
+ 
+-      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-5 outline-none sm:px-6 md:pb-12 md:pt-7">
+-        {children}
++      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-5 outline-none sm:px-6 md:pb-12 md:pt-6">
++        <div key={section} className="animate-view-in">
++          {children}
++        </div>
+       </main>
+ 
+       <nav
+         aria-label={t('shell.mainNavigation')}
+-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur pb-safe md:hidden"
++        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/80 pb-safe md:hidden"
+       >
+         <ul className="mx-auto flex max-w-lg items-stretch justify-around px-1 pt-1">
+           {nav.map((item) => {
+@@ -154,12 +156,12 @@ export function AppShell({ user, section, onNavigate, children }: AppShellProps)
+                   onClick={() => onNavigate(item.section)}
+                   aria-current={active ? 'page' : undefined}
+                   className={cn(
+-                    'flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[0.7rem] font-medium transition-colors focus-ring',
++                    'flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[0.6875rem] font-medium transition focus-ring',
+                     active ? 'text-primary' : 'text-ink-muted',
+                   )}
+                 >
+-                  <span className={cn('inline-flex h-7 w-12 items-center justify-center rounded-full', active && 'bg-primary-soft')}>
+-                    <Icon aria-hidden="true" className="size-5" />
++                  <span className={cn('inline-flex h-6 w-12 items-center justify-center rounded-full transition', active && 'bg-primary-soft')}>
++                    <Icon aria-hidden="true" className="size-[1.125rem]" />
+                   </span>
+                   <span className="max-w-full truncate">{t(item.labelKey)}</span>
+                 </button>
+diff --git a/src/components/shell/LoginScreen.tsx b/src/components/shell/LoginScreen.tsx
+index 73c66e8..ccf8cce 100644
+--- a/src/components/shell/LoginScreen.tsx
++++ b/src/components/shell/LoginScreen.tsx
+@@ -6,27 +6,30 @@ import { useDemoStore } from '@/store/useDemoStore';
+ import { QueryBoundary } from '@/components/ui/Feedback';
+ import { LanguageToggle, ThemeToggle } from './Preferences';
+ 
+-function AccountCard({ user, onSelect }: { readonly user: DemoUser; readonly onSelect: () => void }) {
++function AccountRow({ user, index, onSelect }: { readonly user: DemoUser; readonly index: number; readonly onSelect: () => void }) {
+   const { t } = useT();
+   return (
+-    <li>
++    <li className="animate-rise-in" style={{ animationDelay: `${(index * 50).toString()}ms` }}>
+       <button
+         type="button"
+         onClick={onSelect}
+-        className="card group flex w-full items-center gap-4 p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-raised focus-ring sm:p-5"
++        className="group flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition hover:bg-surface-muted focus-ring focus-visible:-outline-offset-2"
+       >
+         <span
+           aria-hidden="true"
+-          className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-base font-semibold text-primary"
++          className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-soft text-xs font-semibold tracking-wide text-primary"
+         >
+           {user.initials}
+         </span>
+         <span className="min-w-0 flex-1">
+-          <span className="block font-semibold text-ink">{user.fullName}</span>
+-          <span className="block text-sm font-medium text-primary">{t(`role.${user.role}`)}</span>
+-          <span className="mt-0.5 block text-sm text-ink-muted">{t(`login.roleDescription.${user.role}`)}</span>
++          <span className="block text-sm font-semibold tracking-heading text-ink">{user.fullName}</span>
++          <span className="eyebrow mt-0.5 block text-primary">{t(`role.${user.role}`)}</span>
++          <span className="mt-1 block text-[0.8125rem] leading-snug text-ink-muted">{t(`login.roleDescription.${user.role}`)}</span>
+         </span>
+-        <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
++        <ArrowRight
++          aria-hidden="true"
++          className="size-4 shrink-0 text-ink-subtle transition group-hover:translate-x-0.5 group-hover:text-primary"
++        />
+         <span className="sr-only">{t('login.continueAs', { name: user.fullName })}</span>
+       </button>
+     </li>
+@@ -40,46 +43,47 @@ export function LoginScreen() {
+ 
+   return (
+     <div className="flex min-h-dvh flex-col lg:flex-row">
+-      <aside className="relative flex flex-col justify-between gap-8 bg-primary px-6 py-8 text-primary-fg sm:px-10 lg:w-[44%] lg:py-12">
+-        <div className="flex items-center gap-3">
+-          <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-mint text-brand-forest">
+-            <Zap aria-hidden="true" className="size-5" strokeWidth={2.5} />
++      <aside className="relative isolate flex flex-col justify-between gap-10 overflow-hidden bg-primary px-6 py-8 text-primary-fg sm:px-10 lg:w-[42%] lg:py-12">
++        <div aria-hidden="true" className="bg-blueprint absolute inset-0 -z-10 opacity-70 [mask-image:linear-gradient(to_bottom_right,black,transparent_75%)]" />
++        <div className="flex items-center gap-2.5">
++          <span className="inline-flex size-8 items-center justify-center rounded-md bg-brand-mint text-brand-forest">
++            <Zap aria-hidden="true" className="size-4" strokeWidth={2.5} />
+           </span>
+-          <div>
+-            <p className="text-lg font-semibold leading-tight">{t('app.name')}</p>
+-            <p className="text-sm opacity-80">{t('app.byline')}</p>
++          <div className="leading-none">
++            <p className="text-base font-semibold tracking-heading">{t('app.name')}</p>
++            <p className="mt-1 text-xs opacity-80">{t('app.byline')}</p>
+           </div>
+         </div>
+         <div className="max-w-md">
+-          <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{t('login.headline')}</h1>
+-          <p className="mt-4 text-base leading-relaxed opacity-85">{t('login.subheadline')}</p>
++          <h1 className="text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[2.5rem]">{t('login.headline')}</h1>
++          <p className="mt-4 text-[0.9375rem] leading-relaxed opacity-85">{t('login.subheadline')}</p>
+         </div>
+-        <p className="flex max-w-md items-start gap-2 text-sm opacity-80">
+-          <FlaskConical aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
++        <p className="flex max-w-md items-start gap-2 text-[0.8125rem] leading-snug opacity-80">
++          <FlaskConical aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
+           {t('login.demoNotice')}
+         </p>
+       </aside>
+ 
+-      <main className="flex flex-1 flex-col px-5 py-6 sm:px-10 lg:py-12">
+-        <div className="flex justify-end gap-2">
++      <main className="flex flex-1 flex-col px-5 py-6 sm:px-10 lg:py-10">
++        <div className="flex justify-end gap-1.5">
+           <LanguageToggle />
+           <ThemeToggle />
+         </div>
+         <div className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center py-8">
+-          <h2 className="text-2xl font-semibold tracking-tight text-ink">{t('login.title')}</h2>
++          <h2 className="text-xl font-semibold tracking-heading text-ink">{t('login.title')}</h2>
+           <p className="mt-1.5 text-sm text-ink-muted">{t('login.description')}</p>
+           <div className="mt-6">
+             <QueryBoundary query={users}>
+               {(list) => (
+-                <ul className="space-y-3">
+-                  {list.map((user) => (
+-                    <AccountCard key={user.id} user={user} onSelect={() => signIn(user.id)} />
++                <ul className="card divide-y divide-line overflow-hidden">
++                  {list.map((user, index) => (
++                    <AccountRow key={user.id} user={user} index={index} onSelect={() => signIn(user.id)} />
+                   ))}
+                 </ul>
+               )}
+             </QueryBoundary>
+           </div>
+-          <p className="mt-6 text-xs text-ink-subtle">{t('login.noPasswordNote')}</p>
++          <p className="mt-5 text-xs text-ink-subtle">{t('login.noPasswordNote')}</p>
+         </div>
+       </main>
+     </div>
+diff --git a/src/components/shell/Preferences.tsx b/src/components/shell/Preferences.tsx
+index ebfa084..bdf4682 100644
+--- a/src/components/shell/Preferences.tsx
++++ b/src/components/shell/Preferences.tsx
+@@ -9,7 +9,7 @@ export function LanguageToggle({ className }: { readonly className?: string }) {
+   const { t, language } = useT();
+   const setLanguage = useDemoStore((state) => state.setLanguage);
+   return (
+-    <div role="group" aria-label={t('prefs.language')} className={cn('inline-flex rounded-lg border border-line bg-surface p-0.5', className)}>
++    <div role="group" aria-label={t('prefs.language')} className={cn('inline-flex rounded-md border border-line bg-surface-muted p-0.5', className)}>
+       {LANGUAGES.map((lang) => (
+         <button
+           key={lang}
+@@ -19,8 +19,8 @@ export function LanguageToggle({ className }: { readonly className?: string }) {
+           lang={lang}
+           title={t(`prefs.languageName.${lang}`)}
+           className={cn(
+-            'min-h-9 min-w-10 rounded-md px-2 text-xs font-semibold tracking-wide transition-colors focus-ring max-md:min-h-11 max-md:min-w-11',
+-            language === lang ? 'bg-primary text-primary-fg' : 'text-ink-muted hover:text-ink',
++            'min-h-7 min-w-9 rounded px-2 text-[0.6875rem] font-semibold tracking-wider transition focus-ring max-md:min-h-11 max-md:min-w-11',
++            language === lang ? 'bg-surface text-ink shadow-card ring-1 ring-line-strong' : 'text-ink-subtle hover:text-ink',
+           )}
+         >
+           {t(`prefs.languageCode.${lang}`)}
+diff --git a/src/components/shell/RoleSwitcher.tsx b/src/components/shell/RoleSwitcher.tsx
+index 3c2ae7e..3c71f44 100644
+--- a/src/components/shell/RoleSwitcher.tsx
++++ b/src/components/shell/RoleSwitcher.tsx
+@@ -57,17 +57,17 @@ export function RoleSwitcher({ currentUser, onRequestReset }: RoleSwitcherProps)
+         aria-expanded={open}
+         aria-controls={menuId}
+         onClick={() => setOpen((value) => !value)}
+-        className="flex min-h-10 items-center gap-2 rounded-lg border border-line bg-surface py-1 pl-1 pr-2 text-left transition-colors hover:border-line-strong focus-ring max-md:min-h-11"
++        className="flex min-h-9 items-center gap-2 rounded-md border border-line bg-surface py-0.5 pl-0.5 pr-1.5 text-left transition hover:border-line-strong hover:bg-surface-muted focus-ring max-md:min-h-11"
+       >
+-        <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary">
++        <span aria-hidden="true" className="inline-flex size-7 items-center justify-center rounded-[0.3125rem] bg-primary-soft text-[0.6875rem] font-semibold tracking-wide text-primary">
+           {currentUser.initials}
+         </span>
+         <span className="hidden min-w-0 leading-tight xl:block">
+-          <span className="block max-w-36 truncate text-sm font-semibold text-ink">{currentUser.fullName}</span>
+-          <span className="block text-xs text-ink-muted">{t(`role.${currentUser.role}`)}</span>
++          <span className="block max-w-36 truncate text-[0.8125rem] font-medium text-ink">{currentUser.fullName}</span>
++          <span className="block text-[0.6875rem] text-ink-muted">{t(`role.${currentUser.role}`)}</span>
+         </span>
+         <span className="sr-only xl:hidden">{t('shell.switchRole')}</span>
+-        <ChevronDown aria-hidden="true" className="size-4 text-ink-subtle" />
++        <ChevronDown aria-hidden="true" className={cn('size-3.5 text-ink-subtle transition-transform', open && 'rotate-180')} />
+       </button>
+ 
+       {open && (
+@@ -75,7 +75,7 @@ export function RoleSwitcher({ currentUser, onRequestReset }: RoleSwitcherProps)
+           id={menuId}
+           role="menu"
+           aria-label={t('shell.switchRole')}
+-          className="card absolute right-0 top-full z-40 mt-2 w-72 animate-rise-in overflow-hidden p-1.5 shadow-raised"
++          className="card absolute right-0 top-full z-40 mt-1.5 w-72 origin-top-right animate-pop-in overflow-hidden p-1 shadow-raised"
+           onKeyDown={(event) => {
+             if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+             event.preventDefault();
+@@ -85,8 +85,8 @@ export function RoleSwitcher({ currentUser, onRequestReset }: RoleSwitcherProps)
+             next?.focus();
+           }}
+         >
+-          <div className="flex items-center justify-between gap-2 px-2.5 pb-1 pt-1.5">
+-            <p className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('shell.demoAccounts')}</p>
++          <div className="flex items-center justify-between gap-2 px-2.5 pb-1.5 pt-2">
++            <p className="eyebrow">{t('shell.demoAccounts')}</p>
+             <span data-tone="simulated" className="tone-badge" title={t('shell.demoBadgeHint')}>
+               {t('shell.demoBadge')}
+             </span>
+@@ -101,27 +101,27 @@ export function RoleSwitcher({ currentUser, onRequestReset }: RoleSwitcherProps)
+                 aria-checked={active}
+                 onClick={() => choose(() => signIn(user.id))}
+                 className={cn(
+-                  'flex min-h-11 w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors focus-ring',
+-                  active ? 'bg-primary-soft' : 'hover:bg-surface-muted',
++                  'flex min-h-10 w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition focus-ring max-md:min-h-11',
++                  active ? 'bg-surface-muted' : 'hover:bg-surface-muted',
+                 )}
+               >
+-                <span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-ink">
++                <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-[0.3125rem] border border-line bg-surface text-[0.6875rem] font-semibold tracking-wide text-ink">
+                   {user.initials}
+                 </span>
+                 <span className="min-w-0 flex-1 leading-tight">
+-                  <span className="block truncate text-sm font-semibold text-ink">{user.fullName}</span>
+-                  <span className="block text-xs text-ink-muted">{t(`role.${user.role}`)}</span>
++                  <span className="block truncate text-[0.8125rem] font-medium text-ink">{user.fullName}</span>
++                  <span className="block text-[0.6875rem] text-ink-muted">{t(`role.${user.role}`)}</span>
+                 </span>
+                 {active && <Check aria-hidden="true" className="size-4 text-primary" />}
+               </button>
+             );
+           })}
+-          <div className="my-1.5 border-t border-line" />
++          <div className="my-1 border-t border-line" />
+           <button
+             type="button"
+             role="menuitem"
+             onClick={() => choose(onRequestReset)}
+-            className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-ring"
++            className="flex min-h-10 w-full items-center gap-2.5 rounded-md px-2 text-left text-[0.8125rem] font-medium text-ink transition hover:bg-surface-muted focus-ring max-md:min-h-11"
+           >
+             <RotateCcw aria-hidden="true" className="size-4 text-ink-muted" />
+             {t('shell.resetDemo')}
+@@ -130,7 +130,7 @@ export function RoleSwitcher({ currentUser, onRequestReset }: RoleSwitcherProps)
+             type="button"
+             role="menuitem"
+             onClick={() => choose(signOut)}
+-            className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-ring"
++            className="flex min-h-10 w-full items-center gap-2.5 rounded-md px-2 text-left text-[0.8125rem] font-medium text-ink transition hover:bg-surface-muted focus-ring max-md:min-h-11"
+           >
+             <LogOut aria-hidden="true" className="size-4 text-ink-muted" />
+             {t('shell.signOut')}
+diff --git a/src/components/ui/Badges.tsx b/src/components/ui/Badges.tsx
+index 1973967..47d47d6 100644
+--- a/src/components/ui/Badges.tsx
++++ b/src/components/ui/Badges.tsx
+@@ -33,7 +33,11 @@ interface ToneBadgeProps {
+ export function ToneBadge({ tone, icon: Icon, children, className, title }: ToneBadgeProps) {
+   return (
+     <span data-tone={tone} className={cn('tone-badge', className)} title={title}>
+-      {Icon !== undefined && <Icon aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={2.25} />}
++      {Icon !== undefined ? (
++        <Icon aria-hidden="true" className="size-3 shrink-0" strokeWidth={2.5} />
++      ) : (
++        <span aria-hidden="true" className="tone-pip" />
++      )}
+       <span className="truncate">{children}</span>
+     </span>
+   );
+diff --git a/src/components/ui/Button.tsx b/src/components/ui/Button.tsx
+index acb905d..95488ea 100644
+--- a/src/components/ui/Button.tsx
++++ b/src/components/ui/Button.tsx
+@@ -6,17 +6,21 @@ import { cn } from '@/lib/cn';
+ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success';
+ type Size = 'sm' | 'md';
+ 
++/*
++ * Buttons stay quiet: only `primary` carries the brand fill; `danger` / `success` are reserved for
++ * consequential actions. Press feedback is a 1px physical sink, not a colour flash.
++ */
+ const VARIANTS: Readonly<Record<Variant, string>> = {
+   primary: 'bg-primary text-primary-fg hover:bg-primary-hover border border-transparent shadow-card',
+-  secondary: 'bg-surface text-ink border border-line hover:border-line-strong hover:bg-surface-muted',
++  secondary: 'bg-surface text-ink border border-line-strong hover:border-control hover:bg-surface-muted',
+   ghost: 'bg-transparent text-ink-muted border border-transparent hover:bg-surface-muted hover:text-ink',
+-  danger: 'bg-danger text-danger-fg border border-transparent hover:opacity-90 shadow-card',
+-  success: 'bg-success text-surface border border-transparent hover:opacity-90 shadow-card',
++  danger: 'bg-danger text-danger-fg border border-transparent hover:brightness-95 shadow-card',
++  success: 'bg-success text-surface border border-transparent hover:brightness-95 shadow-card',
+ };
+ 
+ const SIZES: Readonly<Record<Size, string>> = {
+-  sm: 'min-h-9 px-3 text-sm gap-1.5 max-md:min-h-11',
+-  md: 'min-h-11 px-4 text-sm gap-2',
++  sm: 'min-h-8 px-2.5 text-[0.8125rem] gap-1.5 max-md:min-h-11',
++  md: 'min-h-9 px-3.5 text-sm gap-2 max-md:min-h-11',
+ };
+ 
+ interface ButtonProps {
+@@ -52,8 +56,8 @@ export function Button({
+       disabled={disabled || loading}
+       aria-busy={loading}
+       className={cn(
+-        'inline-flex select-none items-center justify-center rounded-lg font-semibold transition-colors focus-ring',
+-        'disabled:opacity-50',
++        'inline-flex select-none items-center justify-center rounded-md font-medium transition focus-ring',
++        'active:translate-y-px disabled:opacity-50 disabled:active:translate-y-0',
+         VARIANTS[variant],
+         SIZES[size],
+         className,
+@@ -91,14 +95,14 @@ export function IconButton({ label, icon: Icon, onClick, className, disabled = f
+       disabled={disabled}
+       aria-pressed={pressed}
+       className={cn(
+-        'inline-flex size-10 items-center justify-center rounded-lg border border-transparent text-ink-muted transition-colors',
+-        'hover:bg-surface-muted hover:text-ink focus-ring disabled:opacity-40 max-md:size-11',
++        'inline-flex size-9 items-center justify-center rounded-md border border-transparent text-ink-muted transition',
++        'hover:bg-surface-muted hover:text-ink focus-ring active:scale-95 disabled:opacity-40 max-md:size-11',
+         pressed === true && 'bg-primary-soft text-primary',
+         className,
+       )}
+       {...aria}
+     >
+-      <Icon aria-hidden="true" className="size-5" />
++      <Icon aria-hidden="true" className="size-[1.125rem]" />
+     </button>
+   );
+ }
+diff --git a/src/components/ui/Card.tsx b/src/components/ui/Card.tsx
+index 51e7805..0984b77 100644
+--- a/src/components/ui/Card.tsx
++++ b/src/components/ui/Card.tsx
+@@ -1,4 +1,4 @@
+-import type { ReactNode } from 'react';
++import { Children, type ReactNode } from 'react';
+ import type { LucideIcon } from 'lucide-react';
+ import { cn } from '@/lib/cn';
+ 
+@@ -13,32 +13,31 @@ interface CardProps {
+   readonly bodyClassName?: string;
+ }
+ 
++const TITLE_CLASS = 'text-sm font-semibold leading-5 tracking-heading text-ink';
++
++/** Flat panel: hairline border, one divider under the header, no tinted icon chips. */
+ export function Card({ children, className, title, description, icon: Icon, actions, as = 'section', bodyClassName }: CardProps) {
+   const Tag = as;
+   const hasHeader = title !== undefined || actions !== undefined;
+   return (
+     <Tag className={cn('card min-w-0', className)}>
+       {hasHeader && (
+-        <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-5">
+-          <div className="flex min-w-0 items-start gap-2.5">
+-            {Icon !== undefined && (
+-              <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+-                <Icon aria-hidden="true" className="size-4" />
+-              </span>
+-            )}
++        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-line px-4 py-3">
++          <div className="flex min-w-0 items-start gap-2">
++            {Icon !== undefined && <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-ink-subtle" />}
+             <div className="min-w-0">
+               {typeof title === 'string' ? (
+-                <h2 className="text-[0.95rem] font-semibold leading-snug text-ink">{title}</h2>
++                <h2 className={TITLE_CLASS}>{title}</h2>
+               ) : (
+-                title !== undefined && <div className="text-[0.95rem] font-semibold leading-snug text-ink">{title}</div>
++                title !== undefined && <div className={TITLE_CLASS}>{title}</div>
+               )}
+-              {description !== undefined && <p className="mt-0.5 text-sm text-ink-muted">{description}</p>}
++              {description !== undefined && <p className="mt-0.5 text-[0.8125rem] leading-snug text-ink-muted">{description}</p>}
+             </div>
+           </div>
+           {actions !== undefined && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+         </header>
+       )}
+-      <div className={cn('p-4 sm:p-5', bodyClassName)}>{children}</div>
++      <div className={cn('p-4', bodyClassName)}>{children}</div>
+     </Tag>
+   );
+ }
+@@ -55,7 +54,7 @@ export function PageHeader({
+   return (
+     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+       <div className="min-w-0">
+-        <h1 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{title}</h1>
++        <h1 className="text-[1.375rem] font-semibold leading-tight tracking-heading text-ink sm:text-2xl">{title}</h1>
+         {description !== undefined && <p className="mt-1 max-w-3xl text-sm text-ink-muted">{description}</p>}
+       </div>
+       {actions !== undefined && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+@@ -71,16 +70,17 @@ interface KpiTileProps {
+   readonly badge?: ReactNode;
+   readonly icon?: LucideIcon;
+   readonly emptyLabel: string;
+-  /** Render without the card frame (when nested inside another card). */
++  /** Render without the card frame (when nested inside another card or a <KpiGroup>). */
+   readonly bare?: boolean;
+ }
+ 
++/** One operational signal: micro-label, dominant tabular value, quiet unit. */
+ export function KpiTile({ label, value, unit, hint, badge, icon: Icon, emptyLabel, bare = false }: KpiTileProps) {
+   return (
+-    <div className={cn('flex min-w-0 flex-col gap-2 p-4', !bare && 'card', bare && 'sm:px-6 sm:py-5')}>
++    <div className={cn('flex min-w-0 flex-col gap-1.5', bare ? 'px-5 py-4' : 'card p-4')}>
+       <div className="flex items-start justify-between gap-2">
+-        <p className="flex items-center gap-1.5 text-sm font-medium text-ink-muted">
+-          {Icon !== undefined && <Icon aria-hidden="true" className="size-4" />}
++        <p className="eyebrow flex items-center gap-1.5">
++          {Icon !== undefined && <Icon aria-hidden="true" className="size-3.5 shrink-0" />}
+           {label}
+         </p>
+         {badge}
+@@ -89,11 +89,29 @@ export function KpiTile({ label, value, unit, hint, badge, icon: Icon, emptyLabe
+         <p className="text-sm text-ink-subtle">{emptyLabel}</p>
+       ) : (
+         <p className="flex items-baseline gap-1.5">
+-          <span className="text-2xl font-semibold tabular-nums tracking-tight text-ink">{value}</span>
+-          {unit !== undefined && <span className="text-sm font-medium text-ink-muted">{unit}</span>}
++          <span className="text-[1.625rem] font-semibold leading-none tracking-heading tabular-nums text-ink">{value}</span>
++          {unit !== undefined && <span className="text-[0.8125rem] font-medium text-ink-muted">{unit}</span>}
+         </p>
+       )}
+       {hint !== undefined && <div className="text-xs text-ink-muted">{hint}</div>}
+     </div>
+   );
+ }
++
++/**
++ * Several metrics in ONE framed panel separated by hairlines (instead of N boxed cards).
++ * Children should be `<KpiTile bare … />`. Collapses to a single column on narrow screens.
++ */
++export function KpiGroup({ children, className }: { readonly children: ReactNode; readonly className?: string }) {
++  return (
++    <div className={cn('card overflow-hidden', className)}>
++      <div className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col">
++        {Children.toArray(children).map((child, index) => (
++          <div key={index} className="bg-surface">
++            {child}
++          </div>
++        ))}
++      </div>
++    </div>
++  );
++}
+diff --git a/src/components/ui/Feedback.tsx b/src/components/ui/Feedback.tsx
+index d1e516d..2933464 100644
+--- a/src/components/ui/Feedback.tsx
++++ b/src/components/ui/Feedback.tsx
+@@ -20,12 +20,12 @@ export function EmptyState({
+   readonly className?: string;
+ }) {
+   return (
+-    <div className={cn('flex flex-col items-center justify-center gap-2 px-4 py-10 text-center', className)}>
+-      <span className="inline-flex size-11 items-center justify-center rounded-full bg-surface-muted text-ink-subtle">
+-        <Icon aria-hidden="true" className="size-5" />
++    <div className={cn('flex flex-col items-center justify-center gap-1.5 px-4 py-10 text-center', className)}>
++      <span className="mb-1 inline-flex size-9 items-center justify-center rounded-full border border-line bg-surface-muted text-ink-subtle">
++        <Icon aria-hidden="true" className="size-4" />
+       </span>
+-      <p className="font-semibold text-ink">{title}</p>
+-      {description !== undefined && <p className="max-w-sm text-sm text-ink-muted">{description}</p>}
++      <p className="text-sm font-semibold tracking-heading text-ink">{title}</p>
++      {description !== undefined && <p className="max-w-sm text-[0.8125rem] text-ink-muted">{description}</p>}
+       {action}
+     </div>
+   );
+@@ -35,11 +35,11 @@ export function ErrorState({ error, onRetry, className }: { readonly error: Quer
+   const { t } = useT();
+   const key = error.code === 'not_implemented' ? 'error.notImplemented' : error.code === 'not_found' ? 'error.notFound' : 'error.generic';
+   return (
+-    <div role="alert" className={cn('flex flex-col items-center gap-2 px-4 py-10 text-center', className)}>
+-      <span data-tone="confirmed_fault" className="tone-soft inline-flex size-11 items-center justify-center rounded-full">
+-        <CircleAlert aria-hidden="true" className="size-5" />
++    <div role="alert" className={cn('flex flex-col items-center gap-1.5 px-4 py-10 text-center', className)}>
++      <span data-tone="confirmed_fault" className="tone-tint tone-border-soft tone-text mb-1 inline-flex size-9 items-center justify-center rounded-full border">
++        <CircleAlert aria-hidden="true" className="size-4" />
+       </span>
+-      <p className="font-semibold text-ink">{t(key)}</p>
++      <p className="text-sm font-semibold tracking-heading text-ink">{t(key)}</p>
+       <p className="max-w-md break-words text-xs text-ink-subtle">{error.message}</p>
+       {onRetry !== undefined && (
+         <Button size="sm" icon={RotateCcw} onClick={onRetry}>
+@@ -89,8 +89,8 @@ export function InlineAlert({
+   readonly className?: string;
+ }) {
+   return (
+-    <div data-tone={tone} className={cn('tone-soft tone-border flex items-start gap-2.5 rounded-lg border px-3 py-2.5 text-sm', className)}>
+-      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
++    <div data-tone={tone} className={cn('tone-tint tone-border-soft flex items-start gap-2.5 rounded-md border px-3 py-2.5 text-[0.8125rem] leading-snug text-ink', className)}>
++      <Icon aria-hidden="true" className="tone-text mt-px size-4 shrink-0" />
+       <div className="min-w-0">{children}</div>
+     </div>
+   );
+diff --git a/src/components/ui/Form.tsx b/src/components/ui/Form.tsx
+index 55bfe07..e2cd1f7 100644
+--- a/src/components/ui/Form.tsx
++++ b/src/components/ui/Form.tsx
+@@ -2,8 +2,8 @@ import { useId, type ChangeEvent, type ReactNode } from 'react';
+ import { cn } from '@/lib/cn';
+ 
+ const CONTROL =
+-  'w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle ' +
+-  'transition-colors hover:border-line-strong focus-visible:border-primary focus-ring disabled:opacity-60';
++  'w-full rounded-md border border-control bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle ' +
++  'transition hover:border-ink-subtle focus-visible:border-primary focus-ring disabled:opacity-60';
+ 
+ interface FieldProps {
+   readonly label: string;
+@@ -21,7 +21,7 @@ export function Field({ label, hint, error, children, className }: FieldProps) {
+   const describedBy = [hint !== undefined ? hintId : null, hasError ? errorId : null].filter((v): v is string => v !== null).join(' ');
+   return (
+     <div className={cn('flex min-w-0 flex-col gap-1.5', className)}>
+-      <label htmlFor={id} className="text-sm font-medium text-ink">
++      <label htmlFor={id} className="text-[0.8125rem] font-medium text-ink">
+         {label}
+       </label>
+       {children({ id, describedBy: describedBy === '' ? undefined : describedBy, invalid: hasError })}
+@@ -61,7 +61,7 @@ export function Select<T extends string>({ id, value, options, onChange, describ
+       onChange={handle}
+       aria-describedby={describedBy}
+       aria-label={ariaLabel}
+-      className={cn(CONTROL, 'min-h-11 cursor-pointer pr-8', className)}
++      className={cn(CONTROL, 'min-h-9 cursor-pointer pr-8 max-md:min-h-11', className)}
+     >
+       {options.map((option) => (
+         <option key={option.value} value={option.value}>
+@@ -96,7 +96,7 @@ export function TextArea({ id, value, onChange, placeholder, rows = 4, maxLength
+       aria-invalid={invalid}
+       aria-describedby={describedBy}
+       onChange={(event: ChangeEvent<HTMLTextAreaElement>) => onChange(event.target.value)}
+-      className={cn(CONTROL, 'min-h-24 resize-y py-2.5 leading-relaxed', invalid && 'border-danger')}
++      className={cn(CONTROL, 'min-h-24 resize-y py-2 leading-relaxed', invalid && 'border-danger')}
+     />
+   );
+ }
+@@ -122,7 +122,7 @@ export function TextInput({ id, value, onChange, placeholder, type = 'text', des
+       aria-label={ariaLabel}
+       aria-describedby={describedBy}
+       onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
+-      className={cn(CONTROL, 'min-h-11', className)}
++      className={cn(CONTROL, 'min-h-9 max-md:min-h-11', className)}
+     />
+   );
+ }
+@@ -139,7 +139,7 @@ export function Switch({ checked, onChange, label, description }: SwitchProps) {
+   return (
+     <div className="flex items-center justify-between gap-4">
+       <div className="min-w-0">
+-        <label htmlFor={id} className="text-sm font-medium text-ink">
++        <label htmlFor={id} className="text-[0.8125rem] font-medium text-ink">
+           {label}
+         </label>
+         {description !== undefined && <p className="text-xs text-ink-muted">{description}</p>}
+@@ -151,16 +151,16 @@ export function Switch({ checked, onChange, label, description }: SwitchProps) {
+         aria-checked={checked}
+         onClick={() => onChange(!checked)}
+         className={cn(
+-          'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors focus-ring touch-target',
+-          'max-md:h-8 max-md:min-h-0',
+-          checked ? 'border-primary bg-primary' : 'border-line-strong bg-surface-sunken',
++          'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition focus-ring',
++          'after:absolute after:-inset-3 after:content-[""]',
++          checked ? 'border-primary bg-primary' : 'border-control bg-surface-sunken',
+         )}
+       >
+         <span
+           aria-hidden="true"
+           className={cn(
+-            'inline-block size-5 rounded-full bg-surface shadow-card transition-transform',
+-            checked ? 'translate-x-6' : 'translate-x-1',
++            'inline-block size-3.5 rounded-full shadow-card transition-transform',
++            checked ? 'translate-x-[1.1875rem] bg-primary-fg' : 'translate-x-0.5 bg-control',
+           )}
+         />
+       </button>
+@@ -187,7 +187,7 @@ export function Segmented<T extends string>({ value, options, onChange, ariaLabe
+     <div
+       role="radiogroup"
+       aria-label={ariaLabel}
+-      className={cn('inline-flex max-w-full overflow-x-auto rounded-lg border border-line bg-surface-muted p-1 scrollbar-none', className)}
++      className={cn('inline-flex max-w-full overflow-x-auto rounded-md border border-line bg-surface-muted p-0.5 scrollbar-none', className)}
+       onKeyDown={(event) => {
+         if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+           event.preventDefault();
+@@ -209,8 +209,8 @@ export function Segmented<T extends string>({ value, options, onChange, ariaLabe
+             tabIndex={selected ? 0 : -1}
+             onClick={() => onChange(option.value)}
+             className={cn(
+-              'min-h-9 shrink-0 whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors focus-ring max-md:min-h-11 max-md:min-w-11',
+-              selected ? 'bg-surface text-primary shadow-card' : 'text-ink-muted hover:text-ink',
++              'min-h-8 shrink-0 whitespace-nowrap rounded px-2.5 text-[0.8125rem] font-medium transition focus-ring max-md:min-h-11 max-md:min-w-11',
++              selected ? 'bg-surface text-ink shadow-card ring-1 ring-line-strong' : 'text-ink-muted hover:text-ink',
+             )}
+           >
+             {option.label}
+diff --git a/src/components/ui/Overlays.tsx b/src/components/ui/Overlays.tsx
+index 2afc501..3112311 100644
+--- a/src/components/ui/Overlays.tsx
++++ b/src/components/ui/Overlays.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useId, useRef, type ReactNode } from 'react';
++import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+ import { X } from 'lucide-react';
+ import { useT } from '@/i18n/useT';
+ import { cn } from '@/lib/cn';
+@@ -48,6 +48,31 @@ function useModalBehaviour(open: boolean, onClose: () => void) {
+   return panelRef;
+ }
+ 
++const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
++
++/**
++ * Keeps an overlay mounted for `exitMs` after `open` turns false so it can animate out.
++ * With `prefers-reduced-motion` the overlay unmounts immediately.
++ */
++function usePresence(open: boolean, exitMs: number): { readonly mounted: boolean; readonly closing: boolean } {
++  const [mounted, setMounted] = useState(open);
++  useEffect(() => {
++    if (open) {
++      setMounted(true);
++      return undefined;
++    }
++    if (!mounted) return undefined;
++    const reduced = typeof window.matchMedia === 'function' && window.matchMedia(REDUCED_MOTION_QUERY).matches;
++    if (reduced) {
++      setMounted(false);
++      return undefined;
++    }
++    const timer = window.setTimeout(() => setMounted(false), exitMs);
++    return () => window.clearTimeout(timer);
++  }, [open, mounted, exitMs]);
++  return { mounted: open || mounted, closing: !open && mounted };
++}
++
+ interface DrawerProps {
+   readonly open: boolean;
+   readonly onClose: () => void;
+@@ -57,15 +82,28 @@ interface DrawerProps {
+   readonly footer?: ReactNode;
+ }
+ 
+-/** Right-side drawer on desktop, bottom sheet on mobile. */
++type DrawerContent = Pick<DrawerProps, 'title' | 'subtitle' | 'children' | 'footer'>;
++
++/** Right-side drawer on desktop, bottom sheet on mobile. Slides in and out on one easing curve. */
+ export function Drawer({ open, onClose, title, subtitle, children, footer }: DrawerProps) {
+   const { t } = useT();
+   const titleId = useId();
+   const panelRef = useModalBehaviour(open, onClose);
+-  if (!open) return null;
++  const { mounted, closing } = usePresence(open, 220);
++
++  // While sliding out, keep showing what was on screen (callers clear their data as soon as `open` flips).
++  const lastContent = useRef<DrawerContent>({ title, subtitle, children, footer });
++  if (open) lastContent.current = { title, subtitle, children, footer };
++  const shown = open ? { title, subtitle, children, footer } : lastContent.current;
++
++  if (!mounted) return null;
+   return (
+-    <div className="fixed inset-0 z-50 flex items-end justify-end md:items-stretch">
+-      <div className="absolute inset-0 animate-fade-in bg-scrim" aria-hidden="true" onClick={onClose} />
++    <div className={cn('fixed inset-0 z-50 flex items-end justify-end md:items-stretch', closing && 'pointer-events-none')}>
++      <div
++        className={cn('absolute inset-0 bg-scrim', closing ? 'animate-fade-out' : 'animate-fade-in')}
++        aria-hidden="true"
++        onClick={onClose}
++      />
+       <div
+         ref={panelRef}
+         role="dialog"
+@@ -74,22 +112,25 @@ export function Drawer({ open, onClose, title, subtitle, children, footer }: Dra
+         tabIndex={-1}
+         className={cn(
+           'relative flex w-full flex-col bg-surface shadow-overlay outline-none',
+-          'max-h-[88dvh] rounded-t-2xl animate-drawer-in-bottom',
+-          'md:max-h-none md:h-full md:w-[26rem] md:rounded-none md:rounded-l-2xl md:animate-drawer-in-right',
++          'max-h-[88dvh] rounded-t-xl border-t border-line',
++          'md:h-full md:max-h-none md:w-[26rem] md:rounded-none md:border-l md:border-t-0',
++          closing
++            ? 'animate-drawer-out-bottom md:animate-drawer-out-right'
++            : 'animate-drawer-in-bottom md:animate-drawer-in-right',
+         )}
+       >
+-        <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-line-strong md:hidden" aria-hidden="true" />
+-        <header className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
++        <div className="mx-auto mt-2 h-1 w-9 rounded-full bg-line-strong md:hidden" aria-hidden="true" />
++        <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3.5">
+           <div className="min-w-0">
+-            <h2 id={titleId} className="truncate text-lg font-semibold text-ink">
+-              {title}
++            <h2 id={titleId} className="truncate text-base font-semibold tracking-heading text-ink">
++              {shown.title}
+             </h2>
+-            {subtitle !== undefined && <div className="mt-1 text-sm text-ink-muted">{subtitle}</div>}
++            {shown.subtitle !== undefined && <div className="mt-0.5 text-[0.8125rem] text-ink-muted">{shown.subtitle}</div>}
+           </div>
+-          <IconButton label={t('common.close')} icon={X} onClick={onClose} />
++          <IconButton label={t('common.close')} icon={X} onClick={onClose} className="-mr-1.5 -mt-1" />
+         </header>
+-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
+-        {footer !== undefined && <footer className="border-t border-line px-5 py-3 pb-safe">{footer}</footer>}
++        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">{shown.children}</div>
++        {shown.footer !== undefined && <footer className="border-t border-line px-4 py-3 pb-safe">{shown.footer}</footer>}
+       </div>
+     </div>
+   );
+@@ -111,10 +152,15 @@ export function ConfirmDialog({ open, title, description, confirmLabel, onConfir
+   const titleId = useId();
+   const descriptionId = useId();
+   const panelRef = useModalBehaviour(open, onCancel);
+-  if (!open) return null;
++  const { mounted, closing } = usePresence(open, 140);
++  if (!mounted) return null;
+   return (
+-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+-      <div className="absolute inset-0 animate-fade-in bg-scrim" aria-hidden="true" onClick={onCancel} />
++    <div className={cn('fixed inset-0 z-[60] flex items-center justify-center p-4', closing && 'pointer-events-none')}>
++      <div
++        className={cn('absolute inset-0 bg-scrim', closing ? 'animate-fade-out' : 'animate-fade-in')}
++        aria-hidden="true"
++        onClick={onCancel}
++      />
+       <div
+         ref={panelRef}
+         role="alertdialog"
+@@ -122,9 +168,9 @@ export function ConfirmDialog({ open, title, description, confirmLabel, onConfir
+         aria-labelledby={titleId}
+         aria-describedby={descriptionId}
+         tabIndex={-1}
+-        className="card relative w-full max-w-md animate-rise-in p-5 shadow-overlay outline-none"
++        className={cn('card relative w-full max-w-md p-5 shadow-overlay outline-none', closing ? 'animate-pop-out' : 'animate-pop-in')}
+       >
+-        <h2 id={titleId} className="text-lg font-semibold text-ink">
++        <h2 id={titleId} className="text-base font-semibold tracking-heading text-ink">
+           {title}
+         </h2>
+         <p id={descriptionId} className="mt-2 text-sm text-ink-muted">
+diff --git a/src/index.css b/src/index.css
+index 967560c..ed6cb5e 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -24,12 +24,14 @@
+   color-scheme: light;
+ 
+   /* Surfaces & text */
+-  --canvas: #EEE5E9;
++  --canvas: #F3F5F8;
+   --surface: #FFFFFF;
+-  --surface-muted: #F7F3F5;
+-  --surface-sunken: #E6DCE1;
+-  --line: #DCD2D7;
+-  --line-strong: #C3B8BE;
++  --surface-muted: #F7F8FA;
++  --surface-sunken: #E8EBF0;
++  --line: #E1E5EB;
++  --line-strong: #C9CFD9;
++  /* Form-control boundary: >= 3:1 against the surface (WCAG 1.4.11). Hairlines stay light. */
++  --control: #878FA0;
+   --ink: #1B263B;
+   --ink-muted: #4F5A6E;
+   --ink-subtle: #5B6477;
+@@ -116,7 +118,7 @@
+   --chart-green: #3F6634;
+   --chart-surplus: #2F9C95;
+   --chart-net: #6B7487;
+-  --chart-grid: #E4DCE0;
++  --chart-grid: #E6E9EE;
+   --chart-axis: #5B6477;
+   --chart-cursor: rgb(38 84 124 / 0.08);
+ }
+@@ -126,10 +128,11 @@
+ 
+   --canvas: #0E1318;
+   --surface: #151B23;
+-  --surface-muted: #1C242E;
++  --surface-muted: #1A222C;
+   --surface-sunken: #0B0F14;
+-  --line: #2A3441;
+-  --line-strong: #3A4656;
++  --line: #252E3A;
++  --line-strong: #364252;
++  --control: #66748A;
+   --ink: #E6EAF0;
+   --ink-muted: #A3AEBD;
+   --ink-subtle: #8E99A8;
+@@ -213,7 +216,7 @@
+   --chart-green: #6FAF5C;
+   --chart-surplus: #4CC3BA;
+   --chart-net: #8E99A8;
+-  --chart-grid: #232C37;
++  --chart-grid: #212A35;
+   --chart-axis: #8E99A8;
+   --chart-cursor: rgb(121 174 221 / 0.1);
+ }
+@@ -230,22 +233,51 @@
+ 
+   --breakpoint-xs: 26rem;
+ 
+-  --animate-fade-in: fade-in 160ms ease-out both;
+-  --animate-rise-in: rise-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+-  --animate-drawer-in-right: drawer-in-right 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+-  --animate-drawer-in-bottom: drawer-in-bottom 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
++  /* One easing curve for the whole product: fast out, long settle (ease-fluid). */
++  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
++  --default-transition-duration: 180ms;
++  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
++
++  --tracking-heading: -0.02em;
++
++  --animate-fade-in: fade-in 200ms var(--ease-fluid) both;
++  --animate-fade-out: fade-out 180ms var(--ease-fluid) both;
++  --animate-rise-in: rise-in 260ms var(--ease-fluid) both;
++  --animate-view-in: view-in 320ms var(--ease-fluid) both;
++  --animate-pop-in: pop-in 180ms var(--ease-fluid) both;
++  --animate-pop-out: pop-out 140ms var(--ease-fluid) both;
++  --animate-drawer-in-right: drawer-in-right 340ms var(--ease-fluid) both;
++  --animate-drawer-in-bottom: drawer-in-bottom 340ms var(--ease-fluid) both;
++  --animate-drawer-out-right: drawer-out-right 220ms var(--ease-fluid) both;
++  --animate-drawer-out-bottom: drawer-out-bottom 220ms var(--ease-fluid) both;
+   --animate-tone-pulse: tone-pulse 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+   --animate-shimmer: shimmer 1.4s linear infinite;
+-  --animate-graph-in: graph-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
++  --animate-graph-in: graph-in 420ms var(--ease-fluid) both;
+ 
+   @keyframes fade-in {
+     from { opacity: 0; }
+     to { opacity: 1; }
+   }
++  @keyframes fade-out {
++    from { opacity: 1; }
++    to { opacity: 0; }
++  }
+   @keyframes rise-in {
+     from { opacity: 0; transform: translateY(6px); }
+     to { opacity: 1; transform: translateY(0); }
+   }
++  @keyframes view-in {
++    from { opacity: 0; transform: translateY(8px) scale(0.995); }
++    to { opacity: 1; transform: translateY(0) scale(1); }
++  }
++  @keyframes pop-in {
++    from { opacity: 0; transform: scale(0.97) translateY(-4px); }
++    to { opacity: 1; transform: scale(1) translateY(0); }
++  }
++  @keyframes pop-out {
++    from { opacity: 1; transform: scale(1) translateY(0); }
++    to { opacity: 0; transform: scale(0.98) translateY(-2px); }
++  }
+   @keyframes drawer-in-right {
+     from { transform: translateX(100%); }
+     to { transform: translateX(0); }
+@@ -254,12 +286,20 @@
+     from { transform: translateY(100%); }
+     to { transform: translateY(0); }
+   }
++  @keyframes drawer-out-right {
++    from { transform: translateX(0); }
++    to { transform: translateX(100%); }
++  }
++  @keyframes drawer-out-bottom {
++    from { transform: translateY(0); }
++    to { transform: translateY(100%); }
++  }
+   @keyframes tone-pulse {
+     0% { opacity: 0.55; transform: scale(1); }
+     80%, 100% { opacity: 0; transform: scale(1.9); }
+   }
+   @keyframes graph-in {
+-    from { opacity: 0; transform: scale(0.9); }
++    from { opacity: 0; transform: scale(0.94); }
+     to { opacity: 1; transform: scale(1); }
+   }
+   @keyframes shimmer {
+@@ -280,6 +320,7 @@
+   --color-ink-muted: var(--ink-muted);
+   --color-ink-subtle: var(--ink-subtle);
+   --color-scrim: var(--scrim);
++  --color-control: var(--control);
+ 
+   --color-primary: var(--primary);
+   --color-primary-hover: var(--primary-hover);
+@@ -331,9 +372,10 @@
+   --color-chart-grid: var(--chart-grid);
+   --color-chart-axis: var(--chart-axis);
+ 
+-  --shadow-card: 0 1px 2px var(--shadow-tint-1), 0 4px 14px -6px var(--shadow-tint-2);
+-  --shadow-raised: 0 2px 4px var(--shadow-tint-1), 0 12px 28px -10px var(--shadow-tint-2);
+-  --shadow-overlay: 0 24px 48px -12px var(--shadow-tint-3);
++  /* Elevation is earned: cards are flat (hairline + 1px), only floating layers get a real shadow. */
++  --shadow-card: 0 1px 1px var(--shadow-tint-1);
++  --shadow-raised: 0 1px 2px var(--shadow-tint-1), 0 10px 24px -10px var(--shadow-tint-3);
++  --shadow-overlay: 0 1px 2px var(--shadow-tint-1), 0 24px 56px -16px var(--shadow-tint-3);
+ }
+ 
+ /* --------------------------------------------------------------------------
+@@ -359,11 +401,31 @@
+     min-height: 100dvh;
+     overflow-x: clip;
+     font-family: var(--font-sans);
+-    font-feature-settings: "cv11", "ss01", "ss03";
++    font-feature-settings: "cv11", "ss03";
++    /* Control-room rule: every kW, kWh, %, timestamp and count aligns and never jitters.
++       Inherited by HTML, SVG <text> and Recharts ticks alike. */
++    font-variant-numeric: tabular-nums;
+     -webkit-font-smoothing: antialiased;
+     -moz-osx-font-smoothing: grayscale;
+   }
+ 
++  h1,
++  h2,
++  h3 {
++    letter-spacing: -0.02em;
++  }
++
++  * {
++    scrollbar-width: thin;
++    scrollbar-color: var(--line-strong) transparent;
++  }
++
++  button,
++  [role="button"],
++  summary {
++    touch-action: manipulation;
++  }
++
+   #root {
+     min-height: 100dvh;
+     isolation: isolate;
+@@ -453,6 +515,9 @@
+   --tone-ink: var(--st-prosumer-ink);
+   --tone-soft: var(--st-prosumer-soft);
+   --tone-on: var(--st-prosumer-on);
++  /* Mint is a pill-only brand colour: this tone is the one badge that keeps a solid mint fill. */
++  --tone-badge-bg: var(--st-prosumer-fill);
++  --tone-badge-border: var(--st-prosumer-stroke);
+ }
+ [data-tone="neutral"] {
+   --tone-fill: var(--tn-neutral-fill);
+@@ -502,25 +567,47 @@
+    5. Tone utilities (all variant-capable: hover:, md:, dark:, …)
+    -------------------------------------------------------------------------- */
+ 
+-/* Pill badge: tinted background + ink text + 1px border (dashed for simulated). */
++/* Status badge: ~11% tint of the tone over the surface, a 1px ring mixed from the tone ink, and
++   full-contrast ink text. Dashed ring for simulated data (data-honesty rule). */
+ @utility tone-badge {
+   display: inline-flex;
+   align-items: center;
+-  gap: 0.375rem;
++  gap: 0.3125rem;
+   max-width: 100%;
+   border-radius: 9999px;
+   border-width: 1px;
+   border-style: var(--tone-border-style, solid);
+-  border-color: var(--tone-stroke);
+-  background-color: var(--tone-soft);
++  border-color: var(--tone-badge-border, color-mix(in srgb, var(--tone-ink) 30%, var(--surface)));
++  background-color: var(--tone-badge-bg, color-mix(in srgb, var(--tone-fill) 11%, var(--surface)));
+   color: var(--tone-ink);
+-  padding: 0.125rem 0.625rem;
++  padding: 0.0625rem 0.5rem;
+   font-size: 0.75rem;
+-  line-height: 1.25rem;
+-  font-weight: 600;
++  line-height: 1.125rem;
++  font-weight: 550;
+   white-space: nowrap;
+ }
+ 
++/* 6px status pip for badges that have no icon. */
++@utility tone-pip {
++  display: inline-block;
++  flex-shrink: 0;
++  width: 0.375rem;
++  height: 0.375rem;
++  border-radius: 9999px;
++  background-color: var(--tone-fill);
++}
++
++/* Faint tone wash for callouts and highlighted rows (8% tint, text stays neutral ink). */
++@utility tone-tint {
++  background-color: color-mix(in srgb, var(--tone-fill) 8%, var(--surface));
++}
++
++/* Hairline ring in the tone's colour, softened so it never shouts. */
++@utility tone-border-soft {
++  border-color: color-mix(in srgb, var(--tone-ink) 28%, var(--surface));
++  border-style: var(--tone-border-style, solid);
++}
++
+ /* Solid fill (e.g. legend swatch with icon, active segment). */
+ @utility tone-solid {
+   background-color: var(--tone-fill);
+@@ -593,12 +680,46 @@
+    6. Layout & interaction utilities
+    -------------------------------------------------------------------------- */
+ 
+-/* Base card: rounded-xl, hairline border, soft elevation. */
++/* Base card: 8px radius, 1px hairline, no drop shadow. Clickable cards (button/a) lift 1px on hover. */
+ @utility card {
+-  border-radius: var(--radius-xl);
++  border-radius: var(--radius-lg);
+   border: 1px solid var(--line);
+   background-color: var(--surface);
+   box-shadow: var(--shadow-card);
++
++  &:is(button, a, [role="button"]) {
++    transition-property: transform, box-shadow, border-color, background-color;
++  }
++  @media (hover: hover) {
++    &:is(button, a, [role="button"]):hover {
++      transform: translateY(-1px);
++      border-color: var(--line-strong);
++      box-shadow: var(--shadow-raised);
++    }
++  }
++  &:is(button, a, [role="button"]):active {
++    transform: translateY(0);
++    box-shadow: var(--shadow-card);
++  }
++}
++
++/* Crisp uppercase micro-label for metadata (11px, wide tracking, muted). */
++@utility eyebrow {
++  font-size: 0.6875rem;
++  line-height: 1rem;
++  font-weight: 600;
++  letter-spacing: 0.05em;
++  text-transform: uppercase;
++  color: var(--ink-subtle);
++}
++
++/* Fine diagonal-free blueprint grid used as a quiet texture on brand surfaces. */
++@utility bg-blueprint {
++  background-image:
++    linear-gradient(to right, color-mix(in srgb, currentColor 7%, transparent) 1px, transparent 1px),
++    linear-gradient(to bottom, color-mix(in srgb, currentColor 7%, transparent) 1px, transparent 1px);
++  background-size: 32px 32px;
++  background-position: -1px -1px;
+ }
+ 
+ /* Guarantees a 44×44px hit area on touch layouts. */

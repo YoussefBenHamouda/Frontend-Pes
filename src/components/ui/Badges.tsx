@@ -33,7 +33,11 @@ interface ToneBadgeProps {
 export function ToneBadge({ tone, icon: Icon, children, className, title }: ToneBadgeProps) {
   return (
     <span data-tone={tone} className={cn('tone-badge', className)} title={title}>
-      {Icon !== undefined && <Icon aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={2.25} />}
+      {Icon !== undefined ? (
+        <Icon aria-hidden="true" className="size-3 shrink-0" strokeWidth={2.5} />
+      ) : (
+        <span aria-hidden="true" className="tone-pip" />
+      )}
       <span className="truncate">{children}</span>
     </span>
   );

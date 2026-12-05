@@ -31,15 +31,15 @@ function Toasts() {
           key={toast.id}
           data-tone={toast.tone}
           role="status"
-          className="tone-border pointer-events-auto flex w-full max-w-sm animate-rise-in items-start gap-2 rounded-xl border bg-surface px-3.5 py-3 text-sm text-ink shadow-raised"
+          className="tone-border-soft pointer-events-auto flex w-full max-w-sm animate-rise-in items-start gap-2.5 rounded-lg border bg-surface px-3.5 py-2.5 text-[0.8125rem] leading-snug text-ink shadow-raised"
         >
-          <span className="tone-dot mt-1.5" aria-hidden="true" />
+          <span className="tone-pip mt-1.5" aria-hidden="true" />
           <p className="min-w-0 flex-1">{toast.message}</p>
           <button
             type="button"
             onClick={() => dismiss(toast.id)}
             aria-label={t('common.dismiss')}
-            className="-m-1 inline-flex size-8 items-center justify-center rounded-md text-ink-subtle hover:text-ink focus-ring"
+            className="-m-1 inline-flex size-8 items-center justify-center rounded-md text-ink-subtle transition hover:bg-surface-muted hover:text-ink focus-ring"
           >
             <X aria-hidden="true" className="size-4" />
           </button>
@@ -72,19 +72,19 @@ export function AppShell({ user, section, onNavigate, children }: AppShellProps)
         {t('shell.skipToContent')}
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-brand-mint">
-              <Zap aria-hidden="true" className="size-[1.15rem]" strokeWidth={2.5} />
+            <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-brand-mint">
+              <Zap aria-hidden="true" className="size-4" strokeWidth={2.5} />
             </span>
-            <div className="hidden leading-tight xs:block">
-              <p className="text-[0.95rem] font-semibold text-ink">{t('app.name')}</p>
-              <p className="text-xs text-ink-muted">{t(`role.${user.role}`)}</p>
+            <div className="hidden leading-none xs:block">
+              <p className="text-sm font-semibold tracking-heading text-ink">{t('app.name')}</p>
+              <p className="eyebrow mt-1">{t(`role.${user.role}`)}</p>
             </div>
           </div>
 
           <nav aria-label={t('shell.mainNavigation')} className="ml-4 hidden min-w-0 flex-1 md:block">
-            <ul className="flex items-center gap-1 overflow-x-auto scrollbar-none">
+            <ul className="flex items-center gap-0.5 overflow-x-auto scrollbar-none">
               {nav.map((item) => {
                 const active = item.section === section;
                 const Icon = item.icon;
@@ -96,11 +96,11 @@ export function AppShell({ user, section, onNavigate, children }: AppShellProps)
                       aria-current={active ? 'page' : undefined}
                       title={t(item.labelKey)}
                       className={cn(
-                        'flex min-h-10 min-w-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2.5 text-sm font-medium transition-colors focus-ring xl:px-3',
+                        'flex min-h-8 min-w-9 items-center justify-center gap-2 whitespace-nowrap rounded-md px-2.5 text-[0.8125rem] font-medium transition focus-ring xl:px-3',
                         active ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-surface-muted hover:text-ink',
                       )}
                     >
-                      <Icon aria-hidden="true" className="size-4 shrink-0" />
+                      <Icon aria-hidden="true" className="size-[0.9375rem] shrink-0" />
                       <span className="sr-only xl:not-sr-only">{t(item.labelKey)}</span>
                     </button>
                   </li>
@@ -109,13 +109,13 @@ export function AppShell({ user, section, onNavigate, children }: AppShellProps)
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
             <span
               data-tone="simulated"
               className="tone-badge hidden 2xl:inline-flex"
               title={t('shell.demoBadgeHint')}
             >
-              <FlaskConical aria-hidden="true" className="size-3.5" />
+              <FlaskConical aria-hidden="true" className="size-3" strokeWidth={2.5} />
               {t('shell.demoBadge')}
             </span>
             <LanguageToggle />
@@ -127,21 +127,23 @@ export function AppShell({ user, section, onNavigate, children }: AppShellProps)
       </header>
 
       {storageWarning && (
-        <div data-tone="ai_anomaly" className="tone-soft border-b border-line">
-          <p className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 text-sm sm:px-6">
-            <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+        <div data-tone="ai_anomaly" className="tone-tint border-b border-line">
+          <p className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 text-[0.8125rem] text-ink sm:px-6">
+            <CircleAlert aria-hidden="true" className="tone-text size-4 shrink-0" />
             {t('shell.storageWarning')}
           </p>
         </div>
       )}
 
-      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-5 outline-none sm:px-6 md:pb-12 md:pt-7">
-        {children}
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-5 outline-none sm:px-6 md:pb-12 md:pt-6">
+        <div key={section} className="animate-view-in">
+          {children}
+        </div>
       </main>
 
       <nav
         aria-label={t('shell.mainNavigation')}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur pb-safe md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/80 pb-safe md:hidden"
       >
         <ul className="mx-auto flex max-w-lg items-stretch justify-around px-1 pt-1">
           {nav.map((item) => {
@@ -154,12 +156,12 @@ export function AppShell({ user, section, onNavigate, children }: AppShellProps)
                   onClick={() => onNavigate(item.section)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[0.7rem] font-medium transition-colors focus-ring',
+                    'flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[0.6875rem] font-medium transition focus-ring',
                     active ? 'text-primary' : 'text-ink-muted',
                   )}
                 >
-                  <span className={cn('inline-flex h-7 w-12 items-center justify-center rounded-full', active && 'bg-primary-soft')}>
-                    <Icon aria-hidden="true" className="size-5" />
+                  <span className={cn('inline-flex h-6 w-12 items-center justify-center rounded-full transition', active && 'bg-primary-soft')}>
+                    <Icon aria-hidden="true" className="size-[1.125rem]" />
                   </span>
                   <span className="max-w-full truncate">{t(item.labelKey)}</span>
                 </button>

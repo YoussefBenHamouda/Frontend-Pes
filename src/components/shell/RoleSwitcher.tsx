@@ -57,17 +57,17 @@ export function RoleSwitcher({ currentUser, onRequestReset }: RoleSwitcherProps)
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-10 items-center gap-2 rounded-lg border border-line bg-surface py-1 pl-1 pr-2 text-left transition-colors hover:border-line-strong focus-ring max-md:min-h-11"
+        className="flex min-h-9 items-center gap-2 rounded-md border border-line bg-surface py-0.5 pl-0.5 pr-1.5 text-left transition hover:border-line-strong hover:bg-surface-muted focus-ring max-md:min-h-11"
       >
-        <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary">
+        <span aria-hidden="true" className="inline-flex size-7 items-center justify-center rounded-[0.3125rem] bg-primary-soft text-[0.6875rem] font-semibold tracking-wide text-primary">
           {currentUser.initials}
         </span>
         <span className="hidden min-w-0 leading-tight xl:block">
-          <span className="block max-w-36 truncate text-sm font-semibold text-ink">{currentUser.fullName}</span>
-          <span className="block text-xs text-ink-muted">{t(`role.${currentUser.role}`)}</span>
+          <span className="block max-w-36 truncate text-[0.8125rem] font-medium text-ink">{currentUser.fullName}</span>
+          <span className="block text-[0.6875rem] text-ink-muted">{t(`role.${currentUser.role}`)}</span>
         </span>
         <span className="sr-only xl:hidden">{t('shell.switchRole')}</span>
-        <ChevronDown aria-hidden="true" className="size-4 text-ink-subtle" />
+        <ChevronDown aria-hidden="true" className={cn('size-3.5 text-ink-subtle transition-transform', open && 'rotate-180')} />
       </button>
 
       {open && (
@@ -75,7 +75,7 @@ export function RoleSwitcher({ currentUser, onRequestReset }: RoleSwitcherProps)
           id={menuId}
           role="menu"
           aria-label={t('shell.switchRole')}
-          className="card absolute right-0 top-full z-40 mt-2 w-72 animate-rise-in overflow-hidden p-1.5 shadow-raised"
+          className="card absolute right-0 top-full z-40 mt-1.5 w-72 origin-top-right animate-pop-in overflow-hidden p-1 shadow-raised"
           onKeyDown={(event) => {
             if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
             event.preventDefault();
@@ -85,8 +85,8 @@ export function RoleSwitcher({ currentUser, onRequestReset }: RoleSwitcherProps)
             next?.focus();
           }}
         >
-          <div className="flex items-center justify-between gap-2 px-2.5 pb-1 pt-1.5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('shell.demoAccounts')}</p>
+          <div className="flex items-center justify-between gap-2 px-2.5 pb-1.5 pt-2">
+            <p className="eyebrow">{t('shell.demoAccounts')}</p>
             <span data-tone="simulated" className="tone-badge" title={t('shell.demoBadgeHint')}>
               {t('shell.demoBadge')}
             </span>
@@ -101,27 +101,27 @@ export function RoleSwitcher({ currentUser, onRequestReset }: RoleSwitcherProps)
                 aria-checked={active}
                 onClick={() => choose(() => signIn(user.id))}
                 className={cn(
-                  'flex min-h-11 w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors focus-ring',
-                  active ? 'bg-primary-soft' : 'hover:bg-surface-muted',
+                  'flex min-h-10 w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition focus-ring max-md:min-h-11',
+                  active ? 'bg-surface-muted' : 'hover:bg-surface-muted',
                 )}
               >
-                <span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-ink">
+                <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-[0.3125rem] border border-line bg-surface text-[0.6875rem] font-semibold tracking-wide text-ink">
                   {user.initials}
                 </span>
                 <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block truncate text-sm font-semibold text-ink">{user.fullName}</span>
-                  <span className="block text-xs text-ink-muted">{t(`role.${user.role}`)}</span>
+                  <span className="block truncate text-[0.8125rem] font-medium text-ink">{user.fullName}</span>
+                  <span className="block text-[0.6875rem] text-ink-muted">{t(`role.${user.role}`)}</span>
                 </span>
                 {active && <Check aria-hidden="true" className="size-4 text-primary" />}
               </button>
             );
           })}
-          <div className="my-1.5 border-t border-line" />
+          <div className="my-1 border-t border-line" />
           <button
             type="button"
             role="menuitem"
             onClick={() => choose(onRequestReset)}
-            className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-ring"
+            className="flex min-h-10 w-full items-center gap-2.5 rounded-md px-2 text-left text-[0.8125rem] font-medium text-ink transition hover:bg-surface-muted focus-ring max-md:min-h-11"
           >
             <RotateCcw aria-hidden="true" className="size-4 text-ink-muted" />
             {t('shell.resetDemo')}
@@ -130,7 +130,7 @@ export function RoleSwitcher({ currentUser, onRequestReset }: RoleSwitcherProps)
             type="button"
             role="menuitem"
             onClick={() => choose(signOut)}
-            className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-ring"
+            className="flex min-h-10 w-full items-center gap-2.5 rounded-md px-2 text-left text-[0.8125rem] font-medium text-ink transition hover:bg-surface-muted focus-ring max-md:min-h-11"
           >
             <LogOut aria-hidden="true" className="size-4 text-ink-muted" />
             {t('shell.signOut')}

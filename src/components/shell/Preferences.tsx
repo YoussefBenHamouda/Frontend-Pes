@@ -9,7 +9,7 @@ export function LanguageToggle({ className }: { readonly className?: string }) {
   const { t, language } = useT();
   const setLanguage = useDemoStore((state) => state.setLanguage);
   return (
-    <div role="group" aria-label={t('prefs.language')} className={cn('inline-flex rounded-lg border border-line bg-surface p-0.5', className)}>
+    <div role="group" aria-label={t('prefs.language')} className={cn('inline-flex rounded-md border border-line bg-surface-muted p-0.5', className)}>
       {LANGUAGES.map((lang) => (
         <button
           key={lang}
@@ -19,8 +19,8 @@ export function LanguageToggle({ className }: { readonly className?: string }) {
           lang={lang}
           title={t(`prefs.languageName.${lang}`)}
           className={cn(
-            'min-h-9 min-w-10 rounded-md px-2 text-xs font-semibold tracking-wide transition-colors focus-ring max-md:min-h-11 max-md:min-w-11',
-            language === lang ? 'bg-primary text-primary-fg' : 'text-ink-muted hover:text-ink',
+            'min-h-7 min-w-9 rounded px-2 text-[0.6875rem] font-semibold tracking-wider transition focus-ring max-md:min-h-11 max-md:min-w-11',
+            language === lang ? 'bg-surface text-ink shadow-card ring-1 ring-line-strong' : 'text-ink-subtle hover:text-ink',
           )}
         >
           {t(`prefs.languageCode.${lang}`)}

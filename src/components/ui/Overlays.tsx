@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useT } from '@/i18n/useT';
 import { cn } from '@/lib/cn';
@@ -48,6 +48,31 @@ function useModalBehaviour(open: boolean, onClose: () => void) {
   return panelRef;
 }
 
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+/**
+ * Keeps an overlay mounted for `exitMs` after `open` turns false so it can animate out.
+ * With `prefers-reduced-motion` the overlay unmounts immediately.
+ */
+function usePresence(open: boolean, exitMs: number): { readonly mounted: boolean; readonly closing: boolean } {
+  const [mounted, setMounted] = useState(open);
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      return undefined;
+    }
+    if (!mounted) return undefined;
+    const reduced = typeof window.matchMedia === 'function' && window.matchMedia(REDUCED_MOTION_QUERY).matches;
+    if (reduced) {
+      setMounted(false);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => setMounted(false), exitMs);
+    return () => window.clearTimeout(timer);
+  }, [open, mounted, exitMs]);
+  return { mounted: open || mounted, closing: !open && mounted };
+}
+
 interface DrawerProps {
   readonly open: boolean;
   readonly onClose: () => void;
@@ -57,15 +82,28 @@ interface DrawerProps {
   readonly footer?: ReactNode;
 }
 
-/** Right-side drawer on desktop, bottom sheet on mobile. */
+type DrawerContent = Pick<DrawerProps, 'title' | 'subtitle' | 'children' | 'footer'>;
+
+/** Right-side drawer on desktop, bottom sheet on mobile. Slides in and out on one easing curve. */
 export function Drawer({ open, onClose, title, subtitle, children, footer }: DrawerProps) {
   const { t } = useT();
   const titleId = useId();
   const panelRef = useModalBehaviour(open, onClose);
-  if (!open) return null;
+  const { mounted, closing } = usePresence(open, 220);
+
+  // While sliding out, keep showing what was on screen (callers clear their data as soon as `open` flips).
+  const lastContent = useRef<DrawerContent>({ title, subtitle, children, footer });
+  if (open) lastContent.current = { title, subtitle, children, footer };
+  const shown = open ? { title, subtitle, children, footer } : lastContent.current;
+
+  if (!mounted) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-end md:items-stretch">
-      <div className="absolute inset-0 animate-fade-in bg-scrim" aria-hidden="true" onClick={onClose} />
+    <div className={cn('fixed inset-0 z-50 flex items-end justify-end md:items-stretch', closing && 'pointer-events-none')}>
+      <div
+        className={cn('absolute inset-0 bg-scrim', closing ? 'animate-fade-out' : 'animate-fade-in')}
+        aria-hidden="true"
+        onClick={onClose}
+      />
       <div
         ref={panelRef}
         role="dialog"
@@ -74,22 +112,25 @@ export function Drawer({ open, onClose, title, subtitle, children, footer }: Dra
         tabIndex={-1}
         className={cn(
           'relative flex w-full flex-col bg-surface shadow-overlay outline-none',
-          'max-h-[88dvh] rounded-t-2xl animate-drawer-in-bottom',
-          'md:max-h-none md:h-full md:w-[26rem] md:rounded-none md:rounded-l-2xl md:animate-drawer-in-right',
+          'max-h-[88dvh] rounded-t-xl border-t border-line',
+          'md:h-full md:max-h-none md:w-[26rem] md:rounded-none md:border-l md:border-t-0',
+          closing
+            ? 'animate-drawer-out-bottom md:animate-drawer-out-right'
+            : 'animate-drawer-in-bottom md:animate-drawer-in-right',
         )}
       >
-        <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-line-strong md:hidden" aria-hidden="true" />
-        <header className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
+        <div className="mx-auto mt-2 h-1 w-9 rounded-full bg-line-strong md:hidden" aria-hidden="true" />
+        <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3.5">
           <div className="min-w-0">
-            <h2 id={titleId} className="truncate text-lg font-semibold text-ink">
-              {title}
+            <h2 id={titleId} className="truncate text-base font-semibold tracking-heading text-ink">
+              {shown.title}
             </h2>
-            {subtitle !== undefined && <div className="mt-1 text-sm text-ink-muted">{subtitle}</div>}
+            {shown.subtitle !== undefined && <div className="mt-0.5 text-[0.8125rem] text-ink-muted">{shown.subtitle}</div>}
           </div>
-          <IconButton label={t('common.close')} icon={X} onClick={onClose} />
+          <IconButton label={t('common.close')} icon={X} onClick={onClose} className="-mr-1.5 -mt-1" />
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
-        {footer !== undefined && <footer className="border-t border-line px-5 py-3 pb-safe">{footer}</footer>}
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">{shown.children}</div>
+        {shown.footer !== undefined && <footer className="border-t border-line px-4 py-3 pb-safe">{shown.footer}</footer>}
       </div>
     </div>
   );
@@ -111,10 +152,15 @@ export function ConfirmDialog({ open, title, description, confirmLabel, onConfir
   const titleId = useId();
   const descriptionId = useId();
   const panelRef = useModalBehaviour(open, onCancel);
-  if (!open) return null;
+  const { mounted, closing } = usePresence(open, 140);
+  if (!mounted) return null;
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-      <div className="absolute inset-0 animate-fade-in bg-scrim" aria-hidden="true" onClick={onCancel} />
+    <div className={cn('fixed inset-0 z-[60] flex items-center justify-center p-4', closing && 'pointer-events-none')}>
+      <div
+        className={cn('absolute inset-0 bg-scrim', closing ? 'animate-fade-out' : 'animate-fade-in')}
+        aria-hidden="true"
+        onClick={onCancel}
+      />
       <div
         ref={panelRef}
         role="alertdialog"
@@ -122,9 +168,9 @@ export function ConfirmDialog({ open, title, description, confirmLabel, onConfir
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className="card relative w-full max-w-md animate-rise-in p-5 shadow-overlay outline-none"
+        className={cn('card relative w-full max-w-md p-5 shadow-overlay outline-none', closing ? 'animate-pop-out' : 'animate-pop-in')}
       >
-        <h2 id={titleId} className="text-lg font-semibold text-ink">
+        <h2 id={titleId} className="text-base font-semibold tracking-heading text-ink">
           {title}
         </h2>
         <p id={descriptionId} className="mt-2 text-sm text-ink-muted">

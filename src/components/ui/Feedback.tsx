@@ -20,12 +20,12 @@ export function EmptyState({
   readonly className?: string;
 }) {
   return (
-    <div className={cn('flex flex-col items-center justify-center gap-2 px-4 py-10 text-center', className)}>
-      <span className="inline-flex size-11 items-center justify-center rounded-full bg-surface-muted text-ink-subtle">
-        <Icon aria-hidden="true" className="size-5" />
+    <div className={cn('flex flex-col items-center justify-center gap-1.5 px-4 py-10 text-center', className)}>
+      <span className="mb-1 inline-flex size-9 items-center justify-center rounded-full border border-line bg-surface-muted text-ink-subtle">
+        <Icon aria-hidden="true" className="size-4" />
       </span>
-      <p className="font-semibold text-ink">{title}</p>
-      {description !== undefined && <p className="max-w-sm text-sm text-ink-muted">{description}</p>}
+      <p className="text-sm font-semibold tracking-heading text-ink">{title}</p>
+      {description !== undefined && <p className="max-w-sm text-[0.8125rem] text-ink-muted">{description}</p>}
       {action}
     </div>
   );
@@ -35,11 +35,11 @@ export function ErrorState({ error, onRetry, className }: { readonly error: Quer
   const { t } = useT();
   const key = error.code === 'not_implemented' ? 'error.notImplemented' : error.code === 'not_found' ? 'error.notFound' : 'error.generic';
   return (
-    <div role="alert" className={cn('flex flex-col items-center gap-2 px-4 py-10 text-center', className)}>
-      <span data-tone="confirmed_fault" className="tone-soft inline-flex size-11 items-center justify-center rounded-full">
-        <CircleAlert aria-hidden="true" className="size-5" />
+    <div role="alert" className={cn('flex flex-col items-center gap-1.5 px-4 py-10 text-center', className)}>
+      <span data-tone="confirmed_fault" className="tone-tint tone-border-soft tone-text mb-1 inline-flex size-9 items-center justify-center rounded-full border">
+        <CircleAlert aria-hidden="true" className="size-4" />
       </span>
-      <p className="font-semibold text-ink">{t(key)}</p>
+      <p className="text-sm font-semibold tracking-heading text-ink">{t(key)}</p>
       <p className="max-w-md break-words text-xs text-ink-subtle">{error.message}</p>
       {onRetry !== undefined && (
         <Button size="sm" icon={RotateCcw} onClick={onRetry}>
@@ -89,8 +89,8 @@ export function InlineAlert({
   readonly className?: string;
 }) {
   return (
-    <div data-tone={tone} className={cn('tone-soft tone-border flex items-start gap-2.5 rounded-lg border px-3 py-2.5 text-sm', className)}>
-      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+    <div data-tone={tone} className={cn('tone-tint tone-border-soft flex items-start gap-2.5 rounded-md border px-3 py-2.5 text-[0.8125rem] leading-snug text-ink', className)}>
+      <Icon aria-hidden="true" className="tone-text mt-px size-4 shrink-0" />
       <div className="min-w-0">{children}</div>
     </div>
   );
