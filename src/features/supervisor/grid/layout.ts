@@ -2,7 +2,7 @@ import type { GridNode, NodeId } from '@/types';
 export type LayoutMode = 'radial' | 'stacked';
 export interface PositionedNode { readonly id: NodeId; readonly x: number; readonly y: number; readonly r: number; readonly labelY: number }
 export interface GraphLayout { readonly mode: LayoutMode; readonly width: number; readonly height: number; readonly center: PositionedNode; readonly children: readonly PositionedNode[]; readonly national: boolean }
-const NATIONAL = { width: 1320, height: 1180, left: 150, top: 150, columnGap: 320, rowGap: 150, radius: 43 } as const;
+const NATIONAL = { width: 1320, height: 1260, left: 150, top: 150, columnGap: 320, rowGap: 155, radius: 43 } as const;
 const RADIAL = { centerR: 62, areaR: 54, houseR: 38 } as const;
 const STACKED = { width: 360, cx: 180, centerY: 58, centerR: 40, firstRowY: 214, rowGap: 152, columns: [92, 268], areaR: 36, houseR: 32 } as const;
 export function computeLayout(focus: GridNode, children: readonly GridNode[], mode: LayoutMode): GraphLayout {
